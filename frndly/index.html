@@ -38,6 +38,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 .rt .fb{padding:40px 24px!important;gap:28px!important;outline-offset:-10px!important}.rt .big{font-size:96px!important}
 .rt .ct{font-size:46px!important}.rt .tb{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important}.rt .tb>button{white-space:nowrap}
 .rt .cd{padding:14px 14px 16px!important}.rt .cd a[style*="27px"]{font-size:20px!important}.rt .cd .bt{padding:10px 12px!important;font-size:11px!important}
+.rt .shw{padding-top:36px!important;padding-bottom:40px!important;border-top:1px solid #E3E5EC}.rt .shw.alt{background:#F5F6F9}.rt .shw .more{display:none}.rt .shw .fx>div:last-child{gap:16px!important}.rt .shw button{padding:16px 22px!important}
+.rt .pkg{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0 8px!important}.rt .pkg .pk{border-top:0!important;border-left:1px solid #E3E5EC!important;padding:14px 6px!important;gap:2px!important}.rt .pkg .pk:first-child{border-left:0!important}.rt .pkg .pk>span:first-child{font-size:15px!important;line-height:1.15!important}.rt .pkg .pk>span:last-child{display:none}
 .rt .vc{padding:36px 20px!important}.rt .pg{flex-direction:column!important}.rt .pi{gap:18px!important}
 .rt .cc{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}.rt .cc>span:first-child{font-size:24px!important}.rt .cc>span:last-child{font-size:11px!important;letter-spacing:.08em!important}
 .rt .cd{overflow-wrap:anywhere;hyphens:auto}.rt .cd span[style*="font-size:24px"],.rt .cd span[style*="font-size:23px"]{font-size:19px!important}.rt .cd span[style*="letter-spacing:.2em"]{letter-spacing:.08em!important;font-size:11px!important}
@@ -109,7 +111,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px"><span style="width:28px;height:2px;background:#141D45;display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span></div>
 </div>
 <div style="border-bottom:1px solid #E3E5EC">
-<div class="g1" style="max-width:1360px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="g1 pkg" style="max-width:1360px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 <sc-for list="{{perks}}" as="k" hint-placeholder-count="3">
 <div class="pk" style="{{k.box}}">
 <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.1">{{k.t}}</span>
@@ -154,12 +156,12 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </section>
 
 <sc-for list="{{shows}}" as="s" hint-placeholder-count="3">
-<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<section class="shw {{s.cls}}" style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
 <div class="fx" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center;flex-direction:{{s.dir}}">
 <div class="zm" style="flex:1 1 520px;aspect-ratio:3/4;max-height:760px;position:relative;background:#F2F3F6"><img src="{{s.img}}" alt="{{s.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
 <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:22px">
 <span style="display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#4B5272"><span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:0;color:{{s.c}}">{{s.no}}</span>{{s.line}}</span>
-<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:58px;line-height:1">{{s.name}}</h2>
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:58px;line-height:1"><a href="product.html">{{s.name}}</a></h2>
 <p style="margin:0;font-size:18px;font-weight:300;line-height:1.6;color:#33395A">{{s.d}}</p>
 <div style="border-top:1px solid #E3E5EC">
 <sc-for list="{{s.acts}}" as="a" hint-placeholder-count="3">
@@ -169,7 +171,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:6px">
 <span style="font-family:'Cormorant Garamond',serif;font-size:32px">{{s.price}} <span style="font-family:Jost,sans-serif;font-size:14px;font-weight:300;color:#4B5272">· {{s.vol}}</span></span>
 <button type="button" onClick="{{addCart}}" style="border:0;background:#141D45;color:#FFFFFF;font:inherit;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:20px 34px;cursor:pointer">В корзину</button>
-<a href="product.html" style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding-bottom:4px">Подробнее</a>
+<a class="more" href="product.html" style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding-bottom:4px">Подробнее</a>
 </div>
 </div>
 </div>
@@ -393,13 +395,13 @@ class Component extends DCLogic {
         { n: 'Бирюзовая', t: 'Волосы', d: 'Восстановление по длине', c: C.teal }
       ],
       shows: [
-        { no: '01', line: 'Увлажнение', c: C.blue, dir: 'row', name: 'Ультраувлажняющая сыворотка', vol: '30 мл', price: '1 490 ₽', img: B + '3bdd9963cf209e5f7bc43025374ddb5a.jpg',
+        { cls: '', no: '01', line: 'Увлажнение', c: C.blue, dir: 'row', name: 'Ультраувлажняющая сыворотка', vol: '30 мл', price: '1 490 ₽', img: B + '3bdd9963cf209e5f7bc43025374ddb5a.jpg',
           d: 'Лёгкая гелевая текстура, которая быстро впитывается и не оставляет плёнки. Для кожи, которой не хватает влаги и упругости.',
           acts: [{ t: 'Гиалуроновая кислота 1,5%', d: 'удерживает влагу' }, { t: 'Коллаген', d: 'для упругости' }, { t: 'Вакуумный флакон', d: 'формула без контакта с воздухом' }] },
-        { no: '02', line: 'Взгляд', c: C.red, dir: 'row-reverse', name: 'Пептидный крем для глаз', vol: '15 / 20 мл', price: 'от 1 190 ₽', img: B + '0fd0135dd861f2d6fa2c7c9295c1a962.jpg',
+        { cls: 'alt', no: '02', line: 'Взгляд', c: C.red, dir: 'row-reverse', name: 'Пептидный крем для глаз', vol: '15 / 20 мл', price: 'от 1 190 ₽', img: B + '0fd0135dd861f2d6fa2c7c9295c1a962.jpg',
           d: 'Комплекс трёх активов для деликатной кожи вокруг глаз. Лёгкая текстура подходит под консилер.',
           acts: [{ t: 'Пептиды', d: 'разглаживают морщинки' }, { t: 'Кофеин', d: 'уменьшает отёки' }, { t: 'Витамин C', d: 'осветляет тёмные круги' }] },
-        { no: '03', line: 'Сияние', c: C.orange, dir: 'row', name: 'Сыворотка с витамином C', vol: '30 мл', price: '1 590 ₽', img: B + 'c7330f300b448512ad256de0b75173ed.jpg',
+        { cls: '', no: '03', line: 'Сияние', c: C.orange, dir: 'row', name: 'Сыворотка с витамином C', vol: '30 мл', price: '1 590 ₽', img: B + 'c7330f300b448512ad256de0b75173ed.jpg',
           d: 'Для тусклой и уставшей кожи. Возвращает сияние и выравнивает тон — наносите утром.',
           acts: [{ t: 'Витамин C', d: 'сияние и ровный тон' }, { t: 'Гиалуроновая кислота', d: 'увлажнение' }, { t: 'Коллаген', d: 'упругость кожи' }] }
       ],
