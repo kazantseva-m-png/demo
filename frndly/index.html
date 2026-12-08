@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRNDLY BEAUTY — демо · главная</title>
+<meta name="robots" content="noindex">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+.zm{overflow:hidden}.zm img{transition:transform .8s}.zm:hover img{transform:scale(1.04)}
+.sw .b{opacity:0;transition:opacity .5s}.pc:hover .sw .b{opacity:1}
+.ln{transition:background .3s}.ln:hover{background:#F5F6F9}
+.bg{display:none}
+@container rt (max-width:760px){
+.rt section{padding-left:20px!important;padding-right:20px!important}
+.rt section[style*="padding:96px"],.rt section[style*="padding:110px"]{padding-top:56px!important}
+.rt section[style*="margin-top:110px"]{margin-top:56px!important}
+.rt h1{font-size:34px!important}.rt h2{font-size:34px!important}.rt h3{font-size:28px!important}
+.rt .hd{grid-template-columns:auto 1fr auto!important;padding:14px 20px!important;gap:12px!important}
+.rt .nv,.rt .hx{display:none!important}.rt .bg{display:flex}
+.rt .bn{min-height:0!important}.rt .bni{position:relative!important;display:block;height:300px!important;object-position:80% center!important}
+.rt .bn{background:#F5F6F9!important;padding-bottom:46px}.rt .bnt{min-height:0!important;margin:-64px 16px 0!important;background:#FFFFFF;outline:1px solid #141D45;outline-offset:-8px;padding:38px 26px 32px!important;align-items:center;text-align:center;gap:14px!important}.rt .bnt>*{align-self:center!important}.rt .bnt>a{align-self:stretch!important;text-align:center}.rt .bnt h1{font-size:32px!important}.rt .arw{display:none}
+.rt .g1{grid-template-columns:1fr!important}.rt .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rt .pk{border-left:0!important;border-top:1px solid #E3E5EC;padding:18px 10px!important}
+.rt .fx{flex-direction:column!important;gap:24px!important}.rt .fx>*{flex:none!important;width:100%!important}
+.rt .qz{padding:48px 20px!important;gap:28px!important}.rt .qc{padding:24px 20px!important;min-height:0!important}
+.rt .rb{padding:28px 20px!important}.rt .rb .g1>a{padding:0 0 20px!important}
+.rt .gf{padding:240px 16px 24px!important}.rt .gp{padding:32px 24px!important;outline-offset:-10px!important}
+.rt .fb{padding:40px 24px!important;gap:28px!important;outline-offset:-10px!important}.rt .big{font-size:96px!important}
+.rt .ct{font-size:46px!important}.rt .tb{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important}.rt .tb>button{white-space:nowrap}
+.rt .cd{padding:14px 14px 16px!important}.rt .cd a[style*="27px"]{font-size:20px!important}.rt .cd .bt{padding:10px 12px!important;font-size:11px!important}
+.rt .vc{padding:36px 20px!important}.rt .pg{flex-direction:column!important}.rt .pi{gap:18px!important}
+.rt .cc{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}.rt .cc>span:first-child{font-size:24px!important}.rt .cc>span:last-child{font-size:11px!important;letter-spacing:.08em!important}
+.rt .cd{overflow-wrap:anywhere;hyphens:auto}.rt .cd span[style*="font-size:24px"],.rt .cd span[style*="font-size:23px"]{font-size:19px!important}.rt .cd span[style*="letter-spacing:.2em"]{letter-spacing:.08em!important;font-size:11px!important}
+}
+
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="rt" style="container-type:inline-size;container-name:rt;font-family:Jost,sans-serif;font-weight:400;color:#141D45;background:#FFFFFF;min-height:100%">
+
+<section style="background:#FFFFFF;color:#141D45;position:relative">
+<header style="position:relative;z-index:2;border-bottom:1px solid #E3E5EC">
+<div class="hd" style="max-width:1360px;margin:0 auto;padding:22px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px">
+<button type="button" class="bg" onClick="{{openMenu}}" aria-label="Меню" style="width:44px;height:44px;border:0;background:transparent;color:#141D45;cursor:pointer;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
+<nav class="nv" style="display:flex;gap:30px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap">
+<a href="catalog.html">Лицо</a><a href="catalog.html">Тело</a><a href="catalog.html">Волосы</a><a href="catalog.html">Наборы</a>
+</nav>
+<a href="index.html" aria-label="FRNDLY BEAUTY, на главную" style="text-align:center;font-weight:400;font-size:17px;line-height:1.1;letter-spacing:.42em;padding-left:.42em">FRNDLY<br>BEAUTY</a>
+<div style="display:flex;gap:26px;justify-content:flex-end;font-size:13px;letter-spacing:.16em;text-transform:uppercase">
+<a class="hx" href="catalog.html">Поиск</a><a class="hx" href="#friends">Кабинет</a><button type="button" onClick="{{openCart}}" style="border:0;background:transparent;padding:0;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#141D45;cursor:pointer;min-height:44px">Корзина ({{cn}})</button>
+</div>
+</div>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div style="position:fixed;inset:0;z-index:60;display:flex">
+<button type="button" onClick="{{closeAll}}" aria-label="Закрыть меню" style="position:absolute;inset:0;border:0;background:rgba(20,29,69,.35);cursor:pointer"></button>
+<nav aria-label="Меню" style="position:relative;width:min(340px,86%);height:100%;background:#FFFFFF;padding:22px 26px;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span style="font-size:14px;line-height:1.1;letter-spacing:.42em">FRNDLY<br>BEAUTY</span><button type="button" onClick="{{closeAll}}" aria-label="Закрыть" style="width:44px;height:44px;border:0;background:transparent;font-size:28px;color:#141D45;cursor:pointer">×</button></div>
+<a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Лицо</a>
+<a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Тело</a>
+<a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Волосы</a>
+<a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Наборы</a>
+<a href="index.html#quiz" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Подбор ухода</a>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><a href="catalog.html">Поиск</a><a href="index.html#friends">Кабинет и бонусы</a><a href="index.html#about">Доставка и оплата</a></div>
+<div style="margin-top:auto;padding-top:24px;font-size:14px;font-weight:300;color:#4B5272">−10% на первый заказ · пробники в каждой посылке</div>
+</nav>
+</div>
+</sc-if>
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{false}}">
+<div style="position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end">
+<button type="button" onClick="{{closeAll}}" aria-label="Закрыть корзину" style="position:absolute;inset:0;border:0;background:rgba(20,29,69,.35);cursor:pointer"></button>
+<div role="dialog" aria-label="Корзина" style="position:relative;width:min(400px,92%);height:100%;background:#FFFFFF;padding:22px 26px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Cormorant Garamond',serif;font-size:32px">Корзина</span><button type="button" onClick="{{closeAll}}" aria-label="Закрыть" style="width:44px;height:44px;border:0;background:transparent;font-size:28px;color:#141D45;cursor:pointer">×</button></div>
+<div style="display:flex;gap:14px;align-items:center;border-top:1px solid #E3E5EC;padding-top:16px"><img src="img/f148c6c79cd96b078a37820170d64004.jpg" alt="" style="width:72px;height:96px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.1">Ультраувлажняющая сыворотка</span><span style="font-size:13px;color:#4B5272">30 мл · 1 шт.</span></span><span style="font-size:15px;white-space:nowrap">1 490 ₽</span></div>
+<div style="display:flex;gap:14px;align-items:center;border-top:1px solid #E3E5EC;padding-top:16px"><img src="img/02bafc37e2a4f0560d59dffd1b133d2a.jpg" alt="" style="width:72px;height:96px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.1">Пептидный крем для глаз</span><span style="font-size:13px;color:#4B5272">20 мл · {{eyeQty}} шт.</span></span><span style="font-size:15px;white-space:nowrap">{{eyeSum}}</span></div>
+<div style="background:#F5F6F9;padding:14px 16px;font-size:14px;font-weight:300;line-height:1.5">В подарок: пробник бестселлера. На первый заказ −10% по промокоду.</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #E3E5EC;padding-top:16px"><span style="font-size:13px;letter-spacing:.16em;text-transform:uppercase">Итого</span><span style="font-family:'Cormorant Garamond',serif;font-size:32px">{{cartSum}}</span></div>
+<button type="button" style="border:0;background:#141D45;color:#FFFFFF;font:inherit;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:20px;cursor:pointer">Оформить заказ</button>
+<span style="font-size:12px;color:#6B7090;text-align:center">Демо-магазин: оформление заказа не работает</span>
+</div>
+</div>
+</sc-if>
+
+<div class="bn" style="position:relative;min-height:440px;background:#D3CECA;overflow:hidden">
+<img class="bni" src="img/57a98454177c1acc0fb5f51bb6d3e972.jpg" alt="Сыворотка FRNDLY BEAUTY с витамином C в руке" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center">
+<div class="bnt" style="position:relative;max-width:1360px;margin:0 auto;padding:56px 40px;min-height:440px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px">
+<span style="align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#141D45"><span style="width:28px;height:1px;background:#141D45;display:block"></span>Сезонная акция</span>
+<h1 style="margin:0;max-width:440px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;line-height:1;color:#141D45">−15% на сыворотку с витамином C</h1>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:#141D45">по промокоду <span style="border:1.5px dashed #141D45;padding:6px 12px;font-size:15px;font-weight:500;letter-spacing:.2em">СИЯНИЕ</span></div>
+<a href="product.html" style="align-self:flex-start;margin-top:6px;background:#141D45;color:#FFFFFF;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:15px 24px">За покупками →</a>
+<span style="font-size:11px;letter-spacing:.04em;color:#33395A">Только до 31 декабря · на заказ от 2 500 ₽ · демо-акция</span>
+</div>
+<button type="button" class="arw" aria-label="Предыдущий баннер" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#141D45;cursor:pointer;font-size:18px">←</button>
+<button type="button" class="arw" aria-label="Следующий баннер" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#141D45;cursor:pointer;font-size:18px">→</button>
+<div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px"><span style="width:28px;height:2px;background:#141D45;display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span></div>
+</div>
+<div style="border-bottom:1px solid #E3E5EC">
+<div class="g1" style="max-width:1360px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+<sc-for list="{{perks}}" as="k" hint-placeholder-count="3">
+<div class="pk" style="{{k.box}}">
+<span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.1">{{k.t}}</span>
+<span style="font-size:14px;font-weight:300;color:#4B5272">{{k.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1">Категории</h2>
+<a href="catalog.html" style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding-bottom:4px">Весь каталог</a>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<a href="catalog.html" style="display:flex;flex-direction:column;gap:16px">
+<span class="zm" style="display:block;aspect-ratio:3/4;position:relative;background:#F2F3F6"><img src="{{c.img}}" alt="{{c.t}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>
+<span class="cc" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #E3E5EC;padding-bottom:14px"><span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;line-height:1">{{c.t}}</span><span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4B5272">{{c.n}}</span></span>
+<span style="font-size:14px;font-weight:300;line-height:1.5;color:#4B5272;margin-top:-6px">{{c.d}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1">Линейки</h2>
+<span style="font-size:15px;font-weight:300;color:#4B5272;max-width:420px">Цвет этикетки подскажет задачу — так же, как на флаконах.</span>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #E3E5EC;border-bottom:1px solid #E3E5EC">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+<a href="catalog.html" class="ln" style="display:flex;flex-direction:column;gap:12px;padding:0 22px 28px;border-left:1px solid #E3E5EC">
+<span style="display:block;height:6px;background:{{l.c}};margin:0 -22px"></span>
+<span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4B5272;margin-top:14px">{{l.n}}</span>
+<span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.05">{{l.t}}</span>
+<span style="font-size:14px;font-weight:300;line-height:1.5;color:#4B5272">{{l.d}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="3">
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div class="fx" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center;flex-direction:{{s.dir}}">
+<div class="zm" style="flex:1 1 520px;aspect-ratio:3/4;max-height:760px;position:relative;background:#F2F3F6"><img src="{{s.img}}" alt="{{s.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:22px">
+<span style="display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#4B5272"><span style="font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:0;color:{{s.c}}">{{s.no}}</span>{{s.line}}</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:58px;line-height:1">{{s.name}}</h2>
+<p style="margin:0;font-size:18px;font-weight:300;line-height:1.6;color:#33395A">{{s.d}}</p>
+<div style="border-top:1px solid #E3E5EC">
+<sc-for list="{{s.acts}}" as="a" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E3E5EC;font-size:15px"><span style="font-weight:500">{{a.t}}</span><span style="font-weight:300;color:#4B5272;text-align:right">{{a.d}}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:6px">
+<span style="font-family:'Cormorant Garamond',serif;font-size:32px">{{s.price}} <span style="font-family:Jost,sans-serif;font-size:14px;font-weight:300;color:#4B5272">· {{s.vol}}</span></span>
+<button type="button" onClick="{{addCart}}" style="border:0;background:#141D45;color:#FFFFFF;font:inherit;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:20px 34px;cursor:pointer">В корзину</button>
+<a href="product.html" style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding-bottom:4px">Подробнее</a>
+</div>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section id="quiz" style="margin-top:110px;background:#F5F6F9;color:#141D45">
+<div class="qz" style="max-width:1360px;margin:0 auto;padding:88px 40px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px">
+<span style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#2C3E8C">Подбор ухода</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:56px;line-height:1">Три вопроса — и ваш уход готов</h2>
+<p style="margin:0;font-size:17px;font-weight:300;line-height:1.6;color:#4B5272">Подскажем средство и в какое время его наносить.</p>
+<div style="display:flex;gap:8px;margin-top:10px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span style="{{d.style}}"></span></sc-for>
+</div>
+</div>
+<div class="qc" style="flex:1.4 1 560px;border:1px solid #E3E5EC;padding:44px 48px;min-height:360px;display:flex;flex-direction:column;gap:26px">
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Вопрос {{qNo}} из 3</span>
+<h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;line-height:1.05">{{qText}}</h3>
+<div class="g1" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="text-align:left;border:1px solid rgba(20,29,69,.3);background:transparent;color:#141D45;font:inherit;font-size:16px;padding:20px 22px;cursor:pointer">{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" style="align-self:flex-start;border:0;background:transparent;color:#4B5272;font:inherit;font-size:14px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0">← Назад</button></sc-if>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+<div style="flex:none;width:200px;height:267px;background:#FFFFFF"><img src="{{res.img}}" alt="{{res.name}}" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Ваш уход</span>
+<span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.05">{{res.name}}</span>
+<span style="font-size:15px;font-weight:300;line-height:1.6;color:#4B5272">{{res.tip}}</span>
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:6px">
+<a href="product.html" style="background:#141D45;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:16px 26px">Смотреть</a>
+<button type="button" onClick="{{restart}}" style="border:0;background:transparent;color:#141D45;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding:0 0 4px;cursor:pointer">Пройти заново</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1">Бестселлеры</h2>
+<a href="catalog.html" style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #141D45;padding-bottom:4px">Весь каталог</a>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E3E5EC;border-left:1px solid #E3E5EC">
+<sc-for list="{{best}}" as="p" hint-placeholder-count="4">
+<a href="product.html" class="pc" style="display:flex;flex-direction:column;border-right:1px solid #E3E5EC;border-bottom:1px solid #E3E5EC;background:#FFFFFF">
+<span class="sw zm" style="display:block;aspect-ratio:3/4;position:relative;background:#FFFFFF"><img src="{{p.img}}" alt="{{p.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><img class="b" src="{{p.img2}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></span>
+<span style="display:block;height:4px;background:{{p.c}}"></span>
+<span class="cd" style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4B5272">{{p.line}} · {{p.vol}}</span>
+<span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;line-height:1.1">{{p.name}}</span>
+<span style="font-size:16px;margin-top:4px">{{p.price}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div class="fx" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+<div class="zm" style="flex:1 1 480px;aspect-ratio:1/1;position:relative;background:#F2F3F6"><img src="img/52a1f4f00c9f60c7182223320ac2a296.jpg" alt="Капли текстур активных компонентов" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#2C3E8C">Что внутри</span>
+<h2 style="margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1">Короткие формулы, понятные активы</h2>
+<sc-for list="{{actives}}" as="a" hint-placeholder-count="4">
+<div style="display:flex;gap:24px;padding:20px 0;border-top:1px solid #E3E5EC">
+<span style="font-family:'Cormorant Garamond',serif;font-size:26px;color:#2C3E8C;width:36px;flex:none">{{a.n}}</span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px">{{a.t}}</span><span style="font-size:15px;font-weight:300;color:#4B5272">{{a.d}}</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div class="rb" style="background:#FFFFFF;border:1px solid #E3E5EC;padding:56px 56px 60px">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1">Ритуал {{ritualWord}}</h2>
+<div style="display:flex;gap:30px">
+<button type="button" onClick="{{setAm}}" style="{{amStyle}}">Утро</button>
+<button type="button" onClick="{{setPm}}" style="{{pmStyle}}">Вечер</button>
+</div>
+</div>
+<div class="g1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<a href="product.html" style="display:flex;flex-direction:column;gap:12px;padding-right:28px">
+<span style="display:flex;align-items:center;gap:12px"><span style="font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;color:{{s.c}}">{{s.n}}</span><span style="flex:1;height:1px;background:#E3E5EC"></span></span>
+<span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:23px;line-height:1.1">{{s.t}}</span>
+<span style="font-size:14px;font-weight:300;line-height:1.5;color:#4B5272">{{s.d}}</span>
+</a>
+</sc-for>
+</div>
+<p style="margin:32px 0 0;font-size:14px;font-weight:300;color:#4B5272">{{routineNote}}</p>
+</div>
+</section>
+
+<section style="margin-top:110px;position:relative;min-height:640px;background:#F2F3F6">
+<img src="img/ef1a6886f9ce1458d787f7546ff44c8a.jpg" alt="Фирменная синяя коробка FRNDLY BEAUTY с маской для волос и полотенцем" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div class="gf" style="position:relative;max-width:1360px;margin:0 auto;padding:96px 40px;display:flex">
+<div class="gp" style="background:#FFFFFF;color:#141D45;max-width:480px;padding:52px 48px;outline:1px solid #141D45;outline-offset:-14px;display:flex;flex-direction:column;gap:20px">
+<span style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#2C3E8C">Наборы</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:50px;line-height:1">Подарок в фирменной коробке</h2>
+<p style="margin:0;font-size:17px;font-weight:300;line-height:1.6;color:#4B5272">Соберите уход для близкого человека — или для себя. Набор приедет в синей коробке FRNDLY, которую не хочется выбрасывать.</p>
+<a href="catalog.html" style="align-self:flex-start;background:#141D45;color:#FFFFFF;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:18px 30px;margin-top:6px">Выбрать набор</a>
+</div>
+</div>
+</section>
+
+<section id="friends" style="max-width:1360px;margin:0 auto;padding:110px 40px 0">
+<div class="fb" style="background:#F5F6F9;color:#141D45;outline:1px solid #141D45;outline-offset:-16px;padding:72px 72px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#2C3E8C">Давайте дружить ближе</span>
+<span class="big" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:150px;line-height:.9;color:#141D45">−10%</span>
+<span style="font-size:18px;font-weight:300;color:#4B5272">на первый заказ</span>
+</div>
+<div style="flex:1 1 300px;display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #E3E5EC">
+<span style="padding:14px 0;border-bottom:1px solid #E3E5EC;font-size:16px;font-weight:300">Цены ниже, чем на маркетплейсах</span>
+<span style="padding:14px 0;border-bottom:1px solid #E3E5EC;font-size:16px;font-weight:300">Пробники и бонусы в каждой посылке</span>
+<span style="padding:14px 0;border-bottom:1px solid #E3E5EC;font-size:16px;font-weight:300">Полный ассортимент бренда</span>
+<span style="padding:14px 0;border-bottom:1px solid #E3E5EC;font-size:16px;font-weight:300">Накопительная программа лояльности</span>
+</div>
+<div style="flex:1 1 320px">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<label style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Ваш e-mail</span><input type="email" placeholder="name@mail.ru" style="border:0;border-bottom:1px solid #141D45;outline:0;background:transparent;color:#141D45;font:inherit;font-size:20px;font-weight:300;padding:10px 0"></label>
+<button type="button" onClick="{{subscribe}}" style="margin-top:22px;width:100%;border:0;background:#141D45;color:#FFFFFF;font:inherit;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:20px;cursor:pointer">Получить промокод</button>
+<p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#6B7090">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности и получением рассылки.</p>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<span style="display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Ваш промокод</span>
+<span style="display:inline-block;margin-top:12px;border:1px solid #141D45;padding:14px 24px;font-family:'Cormorant Garamond',serif;font-size:38px;letter-spacing:.14em">ДРУЖИМ10</span>
+<span style="display:block;margin-top:12px;font-size:14px;font-weight:300;color:#4B5272">Действует на первый заказ. Копию отправили на почту.</span>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="about" style="max-width:1360px;margin:0 auto;padding:96px 40px 0">
+<div style="border-top:1px solid #E3E5EC;padding-top:44px;display:flex;flex-wrap:wrap;gap:48px">
+<h2 style="flex:1 1 300px;margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.1">Интернет-магазин косметики FRNDLY BEAUTY</h2>
+<div style="flex:2 1 600px;font-size:15px;font-weight:300;line-height:1.7;color:#4B5272;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0">FRNDLY BEAUTY — уходовая косметика для лица, тела и волос: увлажняющие и антивозрастные сыворотки, крем для кожи вокруг глаз, тоник с кислотами, кремы-баттеры и восстанавливающая маска для волос. Сыворотки и кремы для лица выпускаются во флаконах с дозатором, чтобы формула дольше оставалась свежей.</p>
+<sc-if value="{{seoOpen}}" hint-placeholder-val="{{false}}">
+<p style="margin:0">На официальном сайте бренда всегда полный ассортимент, а цены ниже, чем на маркетплейсах. К каждому заказу кладём пробники бестселлеров, на первый заказ действует скидка 10%. Подобрать средство можно по задаче — увлажнение, сияние, упругость, кожа вокруг глаз — или собрать полный ритуал ухода на утро и вечер.</p>
+</sc-if>
+<button type="button" onClick="{{toggleSeo}}" style="align-self:flex-start;border:0;background:transparent;padding:0 0 3px;border-bottom:1px solid #141D45;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#141D45;cursor:pointer">{{seoLabel}}</button>
+</div>
+</div>
+</section>
+
+<footer style="margin-top:96px;background:#F5F6F9;color:#4B5272;border-top:1px solid #E3E5EC">
+<div style="max-width:1360px;margin:0 auto;padding:64px 40px 48px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between">
+<div style="max-width:340px"><div style="font-size:17px;line-height:1.1;letter-spacing:.42em;color:#141D45">FRNDLY<br>BEAUTY</div><p style="font-size:13px;font-weight:300;line-height:1.6;margin:18px 0 0">Концепт-демо дизайна интернет-магазина. Не официальный сайт бренда.</p></div>
+<div style="display:flex;gap:64px;flex-wrap:wrap;font-size:14px;font-weight:300">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Покупателям</span><a href="#friends">Бонусы и скидки</a><a href="#about">Доставка и оплата</a><a href="#about">Сертификаты</a></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#2C3E8C">Контакты</span><span>[ТЕЛЕФОН]</span><span>[EMAIL]</span><span>Telegram · VK</span></div>
+</div>
+</div>
+</footer>
+</div>
+</template>
+<a href="https://tereshina-m.ru" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:40;background:rgba(255,255,255,.92);color:#333;font:500 12px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12);text-decoration:none">Демо-сайт · tereshina-m.ru</a>
+<script src="dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { menu: false, cart: false, cn: 2, step: 0, ans: [], pm: false, sent: false, seo: false }; }
+  renderVals() {
+    const B = 'img/';
+    const C = { blue: '#2F5DA8', orange: '#E0903A', red: '#B8323A', pink: '#C24B66', yellow: '#D9A321', violet: '#4B3C8F', teal: '#1E7C80' };
+    const Q = [
+      ['Что для вас сейчас главное?', ['Увлажнение', 'Сияние и ровный тон', 'Упругость и морщины', 'Кожа вокруг глаз']],
+      ['Какая у вас кожа?', ['Сухая', 'Нормальная', 'Комбинированная', 'Чувствительная']],
+      ['Когда удобнее ухаживать?', ['Утром', 'Вечером', 'Утром и вечером', 'Как получится']]
+    ];
+    const R = [
+      ['Ультраувлажняющая сыворотка', 'f148c6c79cd96b078a37820170d64004.jpg', 'Гиалуроновая кислота 1,5% и коллаген. Лучше всего работает на слегка влажной коже.'],
+      ['Сыворотка с витамином C', 'b3cd506d7e0d9100b2aa9021eabd1ba1.jpg', 'Витамин C, гиалуроновая кислота и коллаген — для сияния. Днём после неё — SPF.'],
+      ['Пептидная сыворотка', '2d4e91472ac403fcb703d7894ec2b02b.jpg', 'Пептиды и коллаген для упругости. Подходит и для чувствительной кожи.'],
+      ['Пептидный крем для глаз', '02bafc37e2a4f0560d59dffd1b133d2a.jpg', 'Пептиды, кофеин и витамин C — против морщин, отёков и тёмных кругов.']
+    ];
+    const st = this.state.step, ans = this.state.ans;
+    const done = st >= 3;
+    const r = R[ans[0] || 0];
+    const when = ['Наносите утром.', 'Наносите вечером.', 'Можно утром и вечером.', 'Достаточно одного раза в день.'][ans[2] || 0];
+    const opts = done ? [] : Q[st][1].map((o, i) => ({ label: o, pick: () => this.setState({ step: st + 1, ans: ans.slice(0, st).concat([i]) }) }));
+    const dots = [0, 1, 2].map((i) => ({ style: 'display:block;width:44px;height:2px;background:' + (i < st || done ? '#141D45' : '#E3E5EC') }));
+    const tab = (on) => 'border:0;background:transparent;padding:0 0 6px;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:#141D45;border-bottom:' + (on ? '1px solid #141D45' : '1px solid transparent') + ';opacity:' + (on ? '1' : '.55');
+    const AM = [[C.orange, 'Сыворотка с витамином C', '1–2 капли на чистую кожу лица'], [C.red, 'Пептидный крем для глаз', 'Похлопывающими движениями по контуру глаз'], [C.blue, 'Ультраувлажняющий крем', 'Завершает уход и готовит кожу к макияжу']];
+    const PM = [[C.yellow, 'Тоник с кислотами', 'Ватным диском после очищения'], [C.blue, 'Ультраувлажняющая сыворотка', 'На слегка влажную кожу'], [C.red, 'Пептидный крем для глаз', 'По контуру глаз'], [C.blue, 'Ультраувлажняющий крем', 'Последний шаг ухода']];
+    const steps = (this.state.pm ? PM : AM).map((s, i) => ({ n: '0' + (i + 1), c: s[0], t: s[1], d: s[2] }));
+    return {
+      menuOpen: this.state.menu, cartOpen: this.state.cart, cn: this.state.cn,
+      openMenu: () => this.setState({ menu: true, cart: false }), openCart: () => this.setState({ cart: true, menu: false }), closeAll: () => this.setState({ menu: false, cart: false }),
+      addCart: () => this.setState({ cn: this.state.cn + 1, cart: true }),
+      eyeQty: this.state.cn - 1, eyeSum: (1390 * (this.state.cn - 1)).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ') + ' ₽', cartSum: (1490 + 1390 * (this.state.cn - 1)).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ') + ' ₽',
+
+      perks: [
+        { t: '−10% на первый заказ', d: 'Промокод сразу после подписки', box: 'display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 20px' },
+        { t: 'Пробники в каждой посылке', d: 'Мини-версии бестселлеров в подарок', box: 'display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 20px;border-left:1px solid #E3E5EC' },
+        { t: 'Цены ниже маркетплейсов', d: 'На официальном сайте бренда', box: 'display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 20px;border-left:1px solid #E3E5EC' }
+      ],
+      cats: [
+        { t: 'Лицо', n: '6 средств', d: 'Сыворотки, кремы, тоник', img: B + 'c7330f300b448512ad256de0b75173ed.jpg' },
+        { t: 'Тело', n: '2 средства', d: 'Кремы-баттеры для тела и рук', img: B + '571aa6be599ff68e25e69ad85c40fc36.jpg' },
+        { t: 'Волосы', n: '1 средство', d: 'Восстанавливающая маска', img: B + '9cb85dddeb0586348fe833ff3d4319d7.jpg' },
+        { t: 'Наборы', n: 'Подарки', d: 'В фирменной коробке', img: B + 'ef1a6886f9ce1458d787f7546ff44c8a.jpg' }
+      ],
+      lines: [
+        { n: 'Синяя', t: 'Увлажнение', d: 'Гиалуроновая кислота и коллаген', c: C.blue },
+        { n: 'Оранжевая', t: 'Сияние', d: 'Витамин C для ровного тона', c: C.orange },
+        { n: 'Розовая', t: 'Упругость', d: 'Пептиды против морщин', c: C.pink },
+        { n: 'Красная', t: 'Взгляд', d: 'Пептиды, кофеин, витамин C', c: C.red },
+        { n: 'Фиолетовая', t: 'Тело', d: 'Масла карите и макадамии', c: C.violet },
+        { n: 'Бирюзовая', t: 'Волосы', d: 'Восстановление по длине', c: C.teal }
+      ],
+      shows: [
+        { no: '01', line: 'Увлажнение', c: C.blue, dir: 'row', name: 'Ультраувлажняющая сыворотка', vol: '30 мл', price: '1 490 ₽', img: B + '3bdd9963cf209e5f7bc43025374ddb5a.jpg',
+          d: 'Лёгкая гелевая текстура, которая быстро впитывается и не оставляет плёнки. Для кожи, которой не хватает влаги и упругости.',
+          acts: [{ t: 'Гиалуроновая кислота 1,5%', d: 'удерживает влагу' }, { t: 'Коллаген', d: 'для упругости' }, { t: 'Вакуумный флакон', d: 'формула без контакта с воздухом' }] },
+        { no: '02', line: 'Взгляд', c: C.red, dir: 'row-reverse', name: 'Пептидный крем для глаз', vol: '15 / 20 мл', price: 'от 1 190 ₽', img: B + '0fd0135dd861f2d6fa2c7c9295c1a962.jpg',
+          d: 'Комплекс трёх активов для деликатной кожи вокруг глаз. Лёгкая текстура подходит под консилер.',
+          acts: [{ t: 'Пептиды', d: 'разглаживают морщинки' }, { t: 'Кофеин', d: 'уменьшает отёки' }, { t: 'Витамин C', d: 'осветляет тёмные круги' }] },
+        { no: '03', line: 'Сияние', c: C.orange, dir: 'row', name: 'Сыворотка с витамином C', vol: '30 мл', price: '1 590 ₽', img: B + 'c7330f300b448512ad256de0b75173ed.jpg',
+          d: 'Для тусклой и уставшей кожи. Возвращает сияние и выравнивает тон — наносите утром.',
+          acts: [{ t: 'Витамин C', d: 'сияние и ровный тон' }, { t: 'Гиалуроновая кислота', d: 'увлажнение' }, { t: 'Коллаген', d: 'упругость кожи' }] }
+      ],
+      asking: !done, done: done, qNo: st + 1, qText: done ? '' : Q[st][0], opts: opts, dots: dots,
+      canBack: st > 0 && !done, back: () => this.setState({ step: st - 1 }), restart: () => this.setState({ step: 0, ans: [] }),
+      res: { name: r[0], img: B + r[1], tip: r[2] + ' ' + when + (ans[1] === 3 ? ' Начните с нанесения через день.' : '') },
+      best: [
+        { name: 'Ультраувлажняющая сыворотка', price: '1 490 ₽', line: 'Увлажнение', vol: '30 мл', c: C.blue, img: B + 'f148c6c79cd96b078a37820170d64004.jpg', img2: B + '3bdd9963cf209e5f7bc43025374ddb5a.jpg' },
+        { name: 'Сыворотка с витамином C', price: '1 590 ₽', line: 'Сияние', vol: '30 мл', c: C.orange, img: B + 'b3cd506d7e0d9100b2aa9021eabd1ba1.jpg', img2: B + 'ba8a6b4d17ddcf7d531f4fe0b77d41ba.jpg' },
+        { name: 'Пептидная сыворотка', price: '1 690 ₽', line: 'Упругость', vol: '30 мл', c: C.pink, img: B + '2d4e91472ac403fcb703d7894ec2b02b.jpg', img2: B + 'e40ef147202f2154d9160f7c66f9f087.jpg' },
+        { name: 'Крем-баттер для тела Karite', price: '1 290 ₽', line: 'Тело', vol: '250 мл', c: C.violet, img: B + 'e0a44b1fc63d0a297dc92bf2ceb78b10.jpg', img2: B + '7c919b981c499f0d2b4f60f66a184b87.jpg' }
+      ],
+      actives: [
+        { n: 'I', t: 'Пептиды', d: 'Помогают коже оставаться упругой и гладкой.' },
+        { n: 'II', t: 'Витамин C', d: 'Для сияния и более ровного тона.' },
+        { n: 'III', t: 'Гиалуроновая кислота', d: 'Притягивает и удерживает влагу.' },
+        { n: 'IV', t: 'Масла карите и макадамии', d: 'Питают и смягчают сухую кожу тела.' }
+      ],
+      setAm: () => this.setState({ pm: false }), setPm: () => this.setState({ pm: true }),
+      amStyle: tab(!this.state.pm), pmStyle: tab(this.state.pm), steps: steps, ritualWord: this.state.pm ? 'вечера' : 'утра',
+      routineNote: this.state.pm ? 'Тоник с кислотами — вечером, 2–3 раза в неделю.' : 'Днём после сыворотки с витамином C не забывайте про SPF.',
+      sent: this.state.sent, notSent: !this.state.sent, subscribe: () => this.setState({ sent: true }),
+      seoOpen: this.state.seo, seoLabel: this.state.seo ? 'Свернуть' : 'Читать полностью', toggleSeo: () => this.setState({ seo: !this.state.seo })
+    };
+  }
+}
+
+DC.mount(Component);
+</script>
+</body>
+</html>
