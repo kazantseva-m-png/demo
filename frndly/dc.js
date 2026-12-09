@@ -31,7 +31,7 @@
       var n = a.name, v = a.value;
       if (n.indexOf('hint-') === 0) return;
       var mm = WHOLE.exec(v);
-      if (n.indexOf('on') === 0 && mm) { var f = look(sc, mm[1]); if (typeof f === 'function') el.addEventListener(n.slice(2), function (e) { f(e); }); return; }
+      if (n.indexOf('on') === 0 && mm) { var f = look(sc, mm[1]); if (typeof f === 'function') { var ev = n.slice(2); (el.__h || (el.__h = {}))[ev] = f; el.addEventListener(ev, function (e) { var h = this.__h && this.__h[ev]; if (h) h(e); }); } return; }
       if (mm) {
         var val = look(sc, mm[1]);
         if (val === false || val == null) { if (n.indexOf('aria-') === 0) el.setAttribute(n, 'false'); return; }
@@ -40,6 +40,25 @@
     });
     node.childNodes.forEach(function (c) { build(c, sc, el); });
     out.appendChild(el);
+  }
+  function same(a, b) { return a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.namespaceURI === b.namespaceURI)); }
+  function morph(o, n) {
+    if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    var i, a;
+    for (i = o.attributes.length - 1; i >= 0; i--) { a = o.attributes[i]; if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); }
+    for (i = 0; i < n.attributes.length; i++) { a = n.attributes[i]; if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); }
+    if (o.__h) Object.keys(o.__h).forEach(function (ev) { if (!n.__h || !n.__h[ev]) o.__h[ev] = null; });
+    if (n.__h) { if (!o.__h) { o.__h = {}; } Object.keys(n.__h).forEach(function (ev) { if (!o.__h[ev]) o.addEventListener(ev, function (e) { var h = this.__h && this.__h[ev]; if (h) h(e); }); o.__h[ev] = n.__h[ev]; }); }
+    kids(o, n);
+  }
+  function kids(o, n) {
+    var oc = Array.prototype.slice.call(o.childNodes), nc = Array.prototype.slice.call(n.childNodes), i;
+    for (i = 0; i < nc.length; i++) {
+      if (i >= oc.length) o.appendChild(nc[i]);
+      else if (same(oc[i], nc[i])) morph(oc[i], nc[i]);
+      else o.replaceChild(nc[i], oc[i]);
+    }
+    for (i = nc.length; i < oc.length; i++) o.removeChild(oc[i]);
   }
   window.DC = {
     mount: function (C) {
@@ -52,8 +71,8 @@
     render: function () {
       var vals = this.inst.renderVals(), frag = document.createDocumentFragment();
       this.tpl.childNodes.forEach(function (c) { build(c, vals, frag); });
-      var y = window.scrollY, app = document.getElementById('app');
-      app.replaceChildren(frag); window.scrollTo(0, y);
+      var app = document.getElementById('app');
+      if (!app.firstChild) app.appendChild(frag); else kids(app, frag);
     }
   };
   window.DCLogic = function (props) { this.props = props || {}; this.state = {}; };
