@@ -9,6 +9,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF6F1}
+html{scroll-behavior:smooth}
+.rt header{position:sticky;top:0;z-index:40}
+.tp{overflow:hidden;white-space:nowrap}
+.tk{display:inline-flex;animation:tk 34s linear infinite}.tk>span{padding-right:64px}.tp:hover .tk{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.bd,.bl,.ca,.qa,.fv{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-color .3s,color .3s,border-color .3s}
+.bd:hover{background:#4E6E9E!important;color:#FFFFFF!important;transform:translateY(-3px);box-shadow:0 12px 26px rgba(78,110,158,.35)}
+.bl:hover{background:#2A2A33!important;color:#FFFFFF!important;transform:translateY(-3px);box-shadow:0 12px 26px rgba(42,42,51,.22)}
+.bd:active,.bl:active{transform:scale(.97)}
+a.bd::after,a.bl::after{content:"→";display:inline-block;max-width:0;opacity:0;overflow:hidden;vertical-align:top;transition:max-width .35s,opacity .3s,margin .35s}
+a.bd:hover::after,a.bl:hover::after{max-width:1.4em;opacity:1;margin-left:8px}
+.ca:hover{background:#4E6E9E!important;transform:scale(1.08)}
+.qa:hover{background:#2A2A33!important;color:#FFFFFF!important;transform:scale(1.08)}.qa svg,.fv svg{transition:transform .35s}.qa:hover svg{transform:rotate(90deg)}
+.fv:hover{color:#E0704A!important;border-color:#E0704A!important}.fv:hover svg{transform:scale(1.18)}
+.nv a{position:relative}.nv a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#4E6E9E;transform:scaleX(0);transform-origin:left;transition:transform .3s}.nv a:hover::after{transform:scaleX(1)}
+.up{position:fixed;right:24px;bottom:24px;z-index:45;width:58px;height:58px;border-radius:50%;background:#2A2A33;color:#FFFFFF!important;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(42,42,51,.28);transition:background-color .3s}
+.up:hover{background:#4E6E9E}.up .ar{transition:transform .3s}.up:hover .ar{transform:translateY(-4px)}
+.up .pr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.up .pr circle{fill:none;stroke:#9DB8E0;stroke-width:3;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170}
+@supports (animation-timeline:scroll()){
+.rt header{animation:hdS linear both;animation-timeline:scroll(root);animation-range:0 140px}
+.up{animation:upS linear both;animation-timeline:scroll(root);animation-range:500px 700px}
+.up .pr circle{animation:prS linear both;animation-timeline:scroll(root)}
+.rvl{animation:rvS linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@supports not (animation-timeline:scroll()){.up .pr{display:none}}
+@keyframes hdS{to{box-shadow:0 10px 30px rgba(42,42,51,.10)}}
+@keyframes upS{from{opacity:0;transform:translateY(24px) scale(.6);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes prS{to{stroke-dashoffset:0}}
+@keyframes rvS{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.up{right:14px;bottom:14px;width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){.tk,.rvl{animation:none!important}}
 a{color:inherit;text-decoration:none}a:hover{color:#4E6E9E}
 .pc img{transition:transform .5s}.pc:hover img{transform:scale(1.04)}
 .bg{display:none}
@@ -39,7 +70,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#4E6E9E}
 <template id="tpl">
 <div class="rt" style="container-type:inline-size;container-name:rt;font-family:Manrope,sans-serif;color:#2A2A33;background:#FAF6F1;min-height:100%">
 
-<div class="tp" style="background:#2A2A33;color:#F6F2EC;text-align:center;font-size:14px;font-weight:600;padding:10px 16px">Бесплатная доставка от 3 000 ₽ · Обмен размера 14 дней · Подарочная упаковка к каждому заказу</div>
+<div class="tp" id="top" style="background:#2A2A33;color:#F6F2EC;text-align:center;font-size:14px;font-weight:600;padding:10px 16px"><div class="tk"><span>Бесплатная доставка от 3 000 ₽ · Обмен размера 14 дней · Подарочная упаковка к каждому заказу</span><span>Бесплатная доставка от 3 000 ₽ · Обмен размера 14 дней · Подарочная упаковка к каждому заказу</span><span aria-hidden="true">Бесплатная доставка от 3 000 ₽ · Обмен размера 14 дней · Подарочная упаковка к каждому заказу</span><span aria-hidden="true">Бесплатная доставка от 3 000 ₽ · Обмен размера 14 дней · Подарочная упаковка к каждому заказу</span></div></div>
 <header style="background:#FFFFFF;border-bottom:1px solid #EDE4D8">
 <div class="hd" style="max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
 <button type="button" class="bg" onClick="{{openMenu}}" aria-label="Меню" style="width:44px;height:44px;border:0;border-radius:50%;background:#F4EEE6;color:#2A2A33;cursor:pointer;align-items:center;justify-content:center;padding:0;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
@@ -76,7 +107,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#4E6E9E}
 <div style="display:flex;gap:14px;align-items:center;background:#FFFFFF;border-radius:20px;padding:10px"><img src="img/937349e237c8aa277b01d6cf749fa9a4.jpg" alt="" style="width:68px;height:90px;object-fit:cover;border-radius:14px;flex:none"><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-weight:700;font-size:15px">Набор боди «Киты», 3 шт</span><span style="font-size:13px;color:#6B6874">62 см · 1 шт.</span></span><span style="font-family:Nunito,sans-serif;font-weight:800;white-space:nowrap">1 590 ₽</span></div>
 <div style="background:#EFE4D6;border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.5">Первый заказ? Ещё −500 ₽ по коду <b>ПРИВЕТ500</b>. Подарочная упаковка — бесплатно.</div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 0"><span style="font-weight:700">Итого</span><span style="font-family:Nunito,sans-serif;font-weight:900;font-size:28px">{{cartSum}}</span></div>
-<button type="button" style="border:0;border-radius:999px;background:#2A2A33;color:#FFFFFF;font:inherit;font-weight:700;font-size:17px;height:56px;cursor:pointer">Оформить заказ</button>
+<button type="button" class="bd" style="border:0;border-radius:999px;background:#2A2A33;color:#FFFFFF;font:inherit;font-weight:700;font-size:17px;height:56px;cursor:pointer">Оформить заказ</button>
 <span style="font-size:12px;color:#6B6874;text-align:center">Демо-магазин: оформление заказа не работает</span>
 </div>
 </div>
@@ -139,16 +170,16 @@ a{color:inherit;text-decoration:none}a:hover{color:#4E6E9E}
 <input type="text" value="6 000" aria-label="Цена до" style="width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid #E2D8CB">
 </div>
 </div>
-<button type="button" class="fxe" style="font:inherit;font-weight:700;padding:14px;border-radius:999px;border:0;background:#2A2A33;color:#fff;cursor:pointer">Показать {{count}} товаров</button>
+<button type="button" class="fxe bd" style="font:inherit;font-weight:700;padding:14px;border-radius:999px;border:0;background:#2A2A33;color:#fff;cursor:pointer">Показать {{count}} товаров</button>
 </aside>
 
 <div class="g2" style="flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="6">
-<div class="pc">
+<div class="pc rvl">
 <a href="product.html" style="display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#EFE4D6;position:relative"><img src="{{p.img}}" alt="{{p.name}}" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:12px;top:12px;background:#FFFFFF;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px">{{p.tag}}</span><sc-if value="{{p.online}}" hint-placeholder-val="{{false}}"><span style="position:absolute;left:12px;top:48px;background:#2A2A33;color:#FFFFFF;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#7FD1A8;display:block"></span>Только онлайн</span></sc-if></a>
 <div style="padding:14px 4px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
 <a href="product.html" style="font-weight:600;font-size:16px;line-height:1.35">{{p.name}}</a>
-<button type="button" aria-label="В избранное" style="flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #E2D8CB;background:#FFFFFF;color:#2A2A33;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<button type="button" class="fv" aria-label="В избранное" style="flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #E2D8CB;background:#FFFFFF;color:#2A2A33;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
 </div>
 <div style="padding:2px 4px 0;display:flex;gap:10px;align-items:baseline"><span style="font-family:Nunito,sans-serif;font-weight:800;font-size:20px">{{p.price}}</span><span style="font-size:14px;color:#6B6874">{{p.sizes}}</span></div>
 </div>
@@ -166,6 +197,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#4E6E9E}
 </div>
 </footer>
 </div>
+<a href="#top" class="up" aria-label="Наверх"><svg class="pr" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27"></circle></svg><svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
 </template>
 <a href="https://tereshina-m.ru" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:40;background:rgba(255,255,255,.92);color:#333;font:500 12px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12);text-decoration:none">Демо-сайт · tereshina-m.ru</a>
 <script src="dc.js"></script>
