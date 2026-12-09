@@ -9,26 +9,72 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+html{scroll-behavior:smooth}
+.rt header.sh{position:sticky;top:0;z-index:50;background:#FFFFFF}
+.rt a[style*="background:#141D45"],.rt button[style*="background:#141D45"]{transition:background-color .35s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,letter-spacing .35s}
+.rt a[style*="background:#141D45"]:hover,.rt button[style*="background:#141D45"]:hover{background:#2B3B86!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,29,69,.25);opacity:1}
+.rt a[style*="background:#141D45"]:active,.rt button[style*="background:#141D45"]:active{transform:scale(.98)}
+.nv a,.hx{position:relative}.nv a::after,.hx::after,.sbt::after{content:"";position:absolute;left:0;right:.16em;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}.nv a:hover::after,.hx:hover::after,.sbt:hover::after{transform:scaleX(1)}.nv a:hover,.hx:hover{opacity:1}
+.sbt{position:relative}
+.up{position:fixed;right:24px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;background:#141D45;color:#FFFFFF!important;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(20,29,69,.28);transition:background-color .3s}
+.up:hover{background:#2B3B86;opacity:1}.up .ar{transition:transform .3s}.up:hover .ar{transform:translateY(-4px)}
+.up .pr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.up .pr circle{fill:none;stroke:#C8CFEA;stroke-width:2;stroke-dasharray:164;stroke-dashoffset:164}
+.sp input::-webkit-search-cancel-button{display:none}.sp input::placeholder{color:#9AA0B8}
+.so{animation:soF .3s ease both}.so .sp{animation:soD .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes soF{from{opacity:0}}@keyframes soD{from{transform:translateY(-30px);opacity:0}}
+.sch{transition:background-color .3s,color .3s,border-color .3s}.sch:hover{background:#141D45;color:#FFFFFF;border-color:#141D45;opacity:1}
+.srr img{transition:transform .6s}.srr:hover img{transform:scale(1.05)}.srr:hover{opacity:1}
+@supports (animation-timeline:scroll()){
+.rt header.sh{animation:hdS linear both;animation-timeline:scroll(root);animation-range:0 120px}
+.up{animation:upS linear both;animation-timeline:scroll(root);animation-range:500px 700px}
+.up .pr circle{animation:prS linear both;animation-timeline:scroll(root)}
+.rt .zm,.rt .pc,.rt .cd{animation:rvS linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@supports not (animation-timeline:scroll()){.up .pr{display:none}}
+@keyframes hdS{to{box-shadow:0 8px 28px rgba(20,29,69,.08)}}
+@keyframes upS{from{opacity:0;transform:translateY(24px) scale(.6);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes prS{to{stroke-dashoffset:0}}
+@keyframes rvS{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.up{right:14px;bottom:14px;width:48px;height:48px}}
+@supports (animation-timeline:scroll()){.rt header.shb{animation:hdB linear both;animation-timeline:scroll(root);animation-range:0 160px}}
+@keyframes hdB{from{background:#0A1233;color:#FFFFFF;border-bottom-color:rgba(255,255,255,.12)}to{background:#FFFFFF;color:#141D45;border-bottom-color:#E3E5EC;box-shadow:0 8px 28px rgba(20,29,69,.08)}}
+.rt header.shb button{color:inherit!important}
+.bnm{display:none}
+.bnt p .pcd{font-size:22px;letter-spacing:.22em;margin-top:2px}
+.bw{transition:background-color .35s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.bw:hover{background:#DCE2F5!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:1}
+.bni{animation:kbF 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes kbF{from{transform:scale(1.1)}}
+.bnt>h1{animation:none!important}.bnt .w{display:inline-block;animation:wJ 1s cubic-bezier(.34,1.7,.64,1) both}.bnt .w{animation-delay:.25s}.bnt .w2{animation-delay:.5s}
+@keyframes wJ{0%{opacity:0;transform:translate(-80px,0)}55%{opacity:1;transform:translate(6px,-14px)}75%{transform:translate(0,0)}88%{transform:translateY(-5px)}100%{transform:none}}
+.bnt>*{animation:slIn .9s cubic-bezier(.34,1.6,.64,1) both}
+.bnt>*:nth-child(1){animation-delay:.2s}.bnt>*:nth-child(2){animation-delay:.55s}.bnt>*:nth-child(3){animation-delay:.7s}.bnt>*:nth-child(4){animation-delay:.85s}
+@keyframes slIn{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+.pcd{position:relative;overflow:hidden}.pcd::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:shn 3.6s 2.4s ease-in-out infinite}
+@keyframes shn{0%{left:-60%}35%,100%{left:130%}}
+.hop{animation:hop 2.1s .9s cubic-bezier(.3,.7,.4,1) both}
+@keyframes hop{0%{opacity:0;transform:translate(-340px,0) rotate(-30deg)}12%{opacity:1;transform:translate(-280px,-70px) rotate(-18deg)}24%{transform:translate(-220px,0) rotate(-8deg)}36%{transform:translate(-150px,-48px) rotate(4deg)}48%{transform:translate(-90px,0) rotate(8deg)}60%{transform:translate(-45px,-24px) rotate(2deg)}72%{transform:translate(-12px,0) rotate(-3deg)}84%{transform:translate(0,-8px) rotate(0)}100%{opacity:1;transform:none}}
+.hop span{display:block;animation:wob 4s 3.2s ease-in-out infinite}@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.bni,.bnt,.bnt>*,.hop,.hop span,.pcd::after,.bnt .w{animation:none!important}}
 a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 .zm{overflow:hidden}.zm img{transition:transform .8s}.zm:hover img{transform:scale(1.04)}
 .sw .b{opacity:0;transition:opacity .5s}.pc:hover .sw .b{opacity:1}
 .ln{transition:background .3s}.ln:hover{background:#F5F6F9}
 .bg{display:none}
 @container rt (max-width:1100px){
-.rt .bn{min-height:0!important;background:#F5F6F9!important;padding-bottom:46px}
-.rt .bni{position:relative!important;display:block;height:380px!important;object-position:80% center!important}
-.rt .bnt{min-height:0!important;width:auto!important;max-width:560px!important;margin:-64px auto 0!important;background:#FFFFFF;outline:1px solid #141D45;outline-offset:-8px;padding:38px 26px 32px!important;align-items:center;text-align:center;gap:14px!important}
-.rt .bnt>*{align-self:center!important}.rt .bnt>a{align-self:stretch!important;text-align:center}.rt .bnt h1{font-size:36px!important}.rt .arw{display:none}
+.rt .bn{min-height:0!important;padding-bottom:40px}
+.rt .bni{position:relative!important;display:block;height:440px!important;object-position:70% bottom!important}
+.rt .bnt{min-height:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:30px 40px 6px!important;background:transparent!important}.rt .bnt h1{font-size:56px!important}.rt .arw{display:none!important}
 }
 @container rt (max-width:760px){
+.rt .sp{padding:16px 16px 24px!important}.rt .sp input{font-size:24px!important}.rt .sg{grid-template-columns:1fr!important;gap:22px!important}.rt .sr{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.rt .srr span{overflow-wrap:anywhere;hyphens:auto}.rt .srr span[style*="font-size:20px"]{font-size:17px!important}
+.rt .hop{left:auto!important;right:18px!important;top:22px!important;width:78px!important;height:78px!important}.rt .hop span{font-size:26px!important}
 .rt section{padding-left:20px!important;padding-right:20px!important}
 .rt section[style*="padding:96px"],.rt section[style*="padding:110px"]{padding-top:56px!important}
 .rt section[style*="margin-top:110px"]{margin-top:56px!important}
 .rt h1{font-size:34px!important}.rt h2{font-size:34px!important}.rt h3{font-size:28px!important}
 .rt .hd{grid-template-columns:auto 1fr auto!important;padding:14px 20px!important;gap:12px!important}
 .rt .nv,.rt .hx{display:none!important}.rt .bg{display:flex}
-.rt .bn{min-height:0!important}.rt .bni{position:relative!important;display:block;height:300px!important;object-position:80% center!important}
-.rt .bn{background:#F5F6F9!important;padding-bottom:46px}.rt .bnt{min-height:0!important;margin:-64px 16px 0!important;max-width:none!important;background:#FFFFFF;outline:1px solid #141D45;outline-offset:-8px;padding:38px 26px 32px!important;align-items:center;text-align:center;gap:14px!important}.rt .bnt>*{align-self:center!important}.rt .bnt>a{align-self:stretch!important;text-align:center}.rt .bnt h1{font-size:32px!important}.rt .arw{display:none}
+.rt .bn{min-height:0!important;display:flex!important;flex-direction:column;background:linear-gradient(#0A1233,#0F2A55 60%)!important}.rt .bni{display:none!important}.rt .bnm{display:block!important;order:2;aspect-ratio:1856/2180;object-fit:cover;object-position:center bottom;margin-top:-36px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}.rt .bnt{order:1;z-index:1}
+.rt .bn{padding-bottom:0!important;margin:0 -20px!important}.rt .bnt{min-height:0!important;margin:0!important;max-width:none!important;padding:34px 22px 0!important;background:transparent!important;gap:14px!important}.rt .bnt h1{font-size:46px!important}.rt .bnt p{font-size:16px!important}.rt .bnt>a{align-self:stretch!important;text-align:center}.rt .arw{display:none!important}
 .rt .g1{grid-template-columns:1fr!important}.rt .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .rt .pk{border-left:0!important;border-top:1px solid #E3E5EC;padding:18px 10px!important}
 .rt .fx{flex-direction:column!important;gap:24px!important}.rt .fx>*{flex:none!important;width:100%!important}
@@ -54,8 +100,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <template id="tpl">
 <div class="rt" style="container-type:inline-size;container-name:rt;font-family:Jost,sans-serif;font-weight:400;color:#141D45;background:#FFFFFF;min-height:100%">
 
-<section style="background:#FFFFFF;color:#141D45;position:relative">
-<header style="position:relative;z-index:2;border-bottom:1px solid #E3E5EC">
+<header id="top" class="sh shb" style="border-bottom:1px solid #E3E5EC">
 <div class="hd" style="max-width:1360px;margin:0 auto;padding:22px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px">
 <button type="button" class="bg" onClick="{{openMenu}}" aria-label="Меню" style="width:44px;height:44px;border:0;background:transparent;color:#141D45;cursor:pointer;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
 <nav class="nv" style="display:flex;gap:30px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap">
@@ -63,10 +108,36 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </nav>
 <a href="index.html" aria-label="FRNDLY BEAUTY, на главную" style="text-align:center;font-weight:400;font-size:17px;line-height:1.1;letter-spacing:.42em;padding-left:.42em">FRNDLY<br>BEAUTY</a>
 <div style="display:flex;gap:26px;justify-content:flex-end;align-items:center;font-size:13px;letter-spacing:.16em;text-transform:uppercase">
-<a class="hx" href="catalog.html" style="display:inline-flex;align-items:center;min-height:44px">Поиск</a><a class="hx" href="#friends" style="display:inline-flex;align-items:center;min-height:44px">Кабинет</a><button type="button" onClick="{{openCart}}" style="border:0;background:transparent;padding:0;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#141D45;cursor:pointer;min-height:44px">Корзина ({{cn}})</button>
+<button type="button" class="hx" onClick="{{openSearch}}" style="display:inline-flex;align-items:center;min-height:44px;border:0;background:transparent;padding:0;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#141D45;cursor:pointer">Поиск</button><a class="hx" href="#friends" style="display:inline-flex;align-items:center;min-height:44px">Кабинет</a><button type="button" onClick="{{openCart}}" style="border:0;background:transparent;padding:0;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#141D45;cursor:pointer;min-height:44px">Корзина ({{cn}})</button>
 </div>
 </div>
 </header>
+<sc-if value="{{searchOpen}}" hint-placeholder-val="{{false}}">
+<div class="so" style="position:fixed;inset:0;z-index:70">
+<button type="button" onClick="{{closeAll}}" aria-label="Закрыть поиск" style="position:absolute;inset:0;border:0;background:rgba(20,29,69,.35);cursor:pointer"></button>
+<div class="sp" role="dialog" aria-label="Поиск" style="position:relative;background:#FFFFFF;padding:28px 40px 44px;box-shadow:0 24px 60px rgba(20,29,69,.16);max-height:100%;overflow:auto;box-sizing:border-box">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+<label style="display:flex;align-items:center;gap:16px;border-bottom:1px solid #141D45;padding-bottom:10px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" onInput="{{onQ}}" placeholder="Найти средство, например «витамин C»" aria-label="Поиск по каталогу" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:'Cormorant Garamond',serif;font-size:34px;color:#141D45;padding:4px 0">
+<button type="button" onClick="{{closeAll}}" aria-label="Закрыть" style="flex:none;width:44px;height:44px;border:0;background:transparent;color:#141D45;cursor:pointer;font-size:26px;line-height:1">×</button>
+</label>
+<div class="sg" style="display:grid;grid-template-columns:240px 1fr;gap:44px">
+<div><div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#4B5272">Часто ищут</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Витамин C</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Сыворотка</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Крем для глаз</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Пептиды</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Баттер для тела</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Маска для волос</a><a href="catalog.html" class="sch" style="border:1px solid #C9CDDB;padding:9px 14px;font-size:13px;letter-spacing:.06em">Наборы</a></div></div>
+<div><div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#4B5272">{{sTitle}}</div>
+<sc-if value="{{sEmpty}}" hint-placeholder-val="{{false}}"><p style="margin:16px 0 0;font-size:15px;font-weight:300;color:#4B5272">Ничего не нашлось. Попробуйте «сыворотка», «крем» или «волосы».</p></sc-if>
+<div class="sr" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px">
+<sc-for list="{{sRes}}" as="r" hint-placeholder-count="4">
+<a href="product.html" class="srr" style="display:flex;flex-direction:column;gap:6px"><span style="display:block;aspect-ratio:3/4;background:#F5F6F9;overflow:hidden"><img src="{{r.img}}" alt="{{r.name}}" style="width:100%;height:100%;object-fit:contain"></span><span style="{{r.cs}}">{{r.line}}</span><span style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.1">{{r.name}}</span><span style="font-size:14px">{{r.price}}</span></a>
+</sc-for>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<section style="background:#FFFFFF;color:#141D45;position:relative">
+
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
 <div style="position:fixed;inset:0;z-index:60;display:flex">
 <button type="button" onClick="{{closeAll}}" aria-label="Закрыть меню" style="position:absolute;inset:0;border:0;background:rgba(20,29,69,.35);cursor:pointer"></button>
@@ -77,7 +148,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Волосы</a>
 <a href="catalog.html" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Наборы</a>
 <a href="index.html#quiz" style="font-family:'Cormorant Garamond',serif;font-size:30px;padding:12px 0;border-bottom:1px solid #E3E5EC">Подбор ухода</a>
-<div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><a href="catalog.html">Поиск</a><a href="index.html#friends">Кабинет и бонусы</a><a href="index.html#about">Доставка и оплата</a></div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase"><button type="button" onClick="{{openSearch}}" style="align-self:flex-start;border:0;background:transparent;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer">Поиск</button><a href="index.html#friends">Кабинет и бонусы</a><a href="index.html#about">Доставка и оплата</a></div>
 <div style="margin-top:auto;padding-top:24px;font-size:14px;font-weight:300;color:#4B5272">−10% на первый заказ · пробники в каждой посылке</div>
 </nav>
 </div>
@@ -97,18 +168,17 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 </sc-if>
 
-<div class="bn" style="position:relative;min-height:440px;background:#D3CECA;overflow:hidden">
-<img class="bni" src="img/57a98454177c1acc0fb5f51bb6d3e972.jpg" alt="Сыворотка FRNDLY BEAUTY с витамином C в руке" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center">
-<div class="bnt" style="position:relative;width:440px;max-width:calc(100% - 80px);margin:48px 0 48px max(40px, calc((100% - 1280px) / 2));padding:40px 36px 34px;box-sizing:border-box;background:#FFFFFF;outline:1px solid #141D45;outline-offset:-8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
-<span style="align-self:center;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#141D45"><span style="width:28px;height:1px;background:#141D45;display:block"></span>Сезонная акция</span>
-<h1 style="margin:0;max-width:360px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1;color:#141D45">−15% на сыворотку с витамином C</h1>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:#141D45">по промокоду <span style="border:1.5px dashed #141D45;padding:6px 12px;font-size:15px;font-weight:500;letter-spacing:.2em">СИЯНИЕ</span></div>
-<a href="product.html" style="align-self:stretch;text-align:center;margin-top:6px;background:#141D45;color:#FFFFFF;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:15px 24px">За покупками →</a>
-<span style="font-size:11px;letter-spacing:.04em;color:#33395A">Только до 31 декабря · на заказ от 2 500 ₽ · демо-акция</span>
+<div class="bn" style="position:relative;min-height:600px;background:#0A1233;overflow:hidden;color:#FFFFFF">
+<img class="bni" src="img/9319511611e80a29277fbb230939deb2.jpg" alt="Сыворотки и крем для глаз FRNDLY BEAUTY на прозрачных подиумах" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:110%;object-fit:cover;object-position:60% bottom"><img class="bnm" src="img/12502b22fab53a2722629ec57be44fd4.jpg" alt="" style="width:100%;height:auto">
+<div class="bnt" style="position:relative;z-index:1;width:560px;max-width:calc(100% - 80px);min-height:600px;margin:0 0 0 max(40px, calc((100% - 1280px) / 2));padding:56px 0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:20px">
+<h1 style="margin:0;font-family:Jost,sans-serif;font-weight:500;font-size:84px;line-height:.92;letter-spacing:-.035em;color:#FFFFFF"><span class="w">время</span><br><span class="w w2">сиять</span></h1>
+<p style="margin:0;font-size:22px;line-height:1.5;color:rgba(255,255,255,.9)">−15% по промокоду<br><span class="pcd" style="display:inline-block;font-weight:500;letter-spacing:.14em;color:#FFFFFF;border-bottom:1.5px dashed rgba(255,255,255,.8);padding:0 2px">СИЯНИЕ</span></p>
+<a href="catalog.html" class="bw" style="margin-top:8px;display:inline-flex;align-items:center;gap:14px;background:#FFFFFF;color:#141D45;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:20px 30px">За покупками <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a>
+<span style="font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.6)">До 31 декабря · на заказ от 2 500 ₽ · демо-акция</span>
 </div>
-<button type="button" class="arw" aria-label="Предыдущий баннер" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#141D45;cursor:pointer;font-size:18px">←</button>
-<button type="button" class="arw" aria-label="Следующий баннер" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#141D45;cursor:pointer;font-size:18px">→</button>
-<div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px"><span style="width:28px;height:2px;background:#141D45;display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span><span style="width:28px;height:2px;background:rgba(20,29,69,.25);display:block"></span></div>
+<button type="button" class="arw" aria-label="Предыдущий баннер" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M34 8H2M8 1 1 8l7 7"></path></svg></button>
+<button type="button" class="arw" aria-label="Следующий баннер" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 8h32M26 1l7 7-7 7"></path></svg></button>
+<div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#FFFFFF;display:block"></span><span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);display:block"></span><span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);display:block"></span></div>
 </div>
 <div style="border-bottom:1px solid #E3E5EC">
 <div class="g1 pkg" style="max-width:1360px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
@@ -338,6 +408,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 </footer>
 </div>
+<a href="#top" class="up" aria-label="Наверх"><svg class="pr" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"></circle></svg><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
 </template>
 <a href="https://tereshina-m.ru" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:40;background:rgba(255,255,255,.92);color:#333;font:500 12px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12);text-decoration:none">Демо-сайт · tereshina-m.ru</a>
 <script src="dc.js"></script>
@@ -347,6 +418,19 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { menu: false, cart: false, cn: 2, step: 0, ans: [], pm: false, sent: false, seo: false }; }
   renderVals() {
     const B = 'img/';
+    const SQ = [
+      ['Увлажнение', 'Ультраувлажняющая сыворотка', '1 490 ₽', '#2F5DA8', 'f148c6c79cd96b078a37820170d64004.jpg'],
+      ['Увлажнение', 'Ультраувлажняющий крем для лица', '1 590 ₽', '#2F5DA8', '3b4a04772340c2eeb440aa6d0a549bee.jpg'],
+      ['Сияние', 'Сыворотка с витамином C', '1 590 ₽', '#E0903A', 'b3cd506d7e0d9100b2aa9021eabd1ba1.jpg'],
+      ['Сияние', 'Обновляющий тоник с кислотами', '990 ₽', '#D9A321', '67f1d2b4216be43458e3a57ff95b44b2.jpg'],
+      ['Упругость', 'Антивозрастная пептидная сыворотка', '1 690 ₽', '#C24B66', '2d4e91472ac403fcb703d7894ec2b02b.jpg'],
+      ['Взгляд', 'Пептидный крем для глаз', 'от 1 190 ₽', '#B8323A', '02bafc37e2a4f0560d59dffd1b133d2a.jpg'],
+      ['Тело', 'Крем-баттер для тела Karite', '1 290 ₽', '#4B3C8F', 'e0a44b1fc63d0a297dc92bf2ceb78b10.jpg'],
+      ['Тело', 'Баттер для рук Rich Hand Butter', '890 ₽', '#4B3C8F', '2244e5405e8bcb66fdcfce925ad15dfa.jpg'],
+      ['Волосы', 'Восстанавливающая маска для волос', '1 190 ₽', '#1E7C80', 'cda45a87b9660df717978fd048a62e1d.jpg']
+    ].map((r) => ({ line: r[0], name: r[1], price: r[2], img: 'img/' + r[4], cs: 'font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:' + r[3], k: (r[0] + ' ' + r[1]).toLowerCase() }));
+    const sq = (this.state.q || '').trim().toLowerCase();
+    const sHit = sq ? SQ.filter((r) => sq.split(/\s+/).every((w) => r.k.indexOf(w) >= 0 || r.k.indexOf(w.replace(/c$/, 'с')) >= 0)) : [SQ[2], SQ[0], SQ[5], SQ[6]];
     const C = { blue: '#2F5DA8', orange: '#E0903A', red: '#B8323A', pink: '#C24B66', yellow: '#D9A321', violet: '#4B3C8F', teal: '#1E7C80' };
     const Q = [
       ['Что для вас сейчас главное?', ['Увлажнение', 'Сияние и ровный тон', 'Упругость и морщины', 'Кожа вокруг глаз']],
@@ -371,7 +455,9 @@ class Component extends DCLogic {
     const steps = (this.state.pm ? PM : AM).map((s, i) => ({ n: '0' + (i + 1), c: s[0], t: s[1], d: s[2] }));
     return {
       menuOpen: this.state.menu, cartOpen: this.state.cart, cn: this.state.cn,
-      openMenu: () => this.setState({ menu: true, cart: false }), openCart: () => this.setState({ cart: true, menu: false }), closeAll: () => this.setState({ menu: false, cart: false }),
+      openMenu: () => this.setState({ menu: true, cart: false }), openCart: () => this.setState({ cart: true, menu: false }), closeAll: () => this.setState({ menu: false, cart: false, search: false }),
+      searchOpen: !!this.state.search, openSearch: () => { this.setState({ search: true, menu: false, cart: false, q: '' }); setTimeout(() => { const i = document.querySelector('.sp input'); if (i) i.focus(); }, 60); }, onQ: (e) => this.setState({ q: e && e.target ? e.target.value : '' }), sRes: sHit.slice(0, 8), sEmpty: !!sq && sHit.length === 0, sTitle: sq ? (sHit.length ? 'Найдено: ' + sHit.length : 'Результаты') : 'Популярное',
+
       addCart: () => this.setState({ cn: this.state.cn + 1, cart: true }),
       eyeQty: this.state.cn - 1, eyeSum: (1390 * (this.state.cn - 1)).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ') + ' ₽', cartSum: (1490 + 1390 * (this.state.cn - 1)).toLocaleString('ru-RU').replace(/\u00a0|,/g, ' ') + ' ₽',
 
