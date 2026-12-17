@@ -93,11 +93,11 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 
 
 .rt header.shb{background:var(--hc);color:var(--hf);transition:background-color .9s,color .9s}.rt header.shb .hx,.rt header.shb a,.rt header.shb button{color:inherit!important}
-.hrx{position:relative;height:660px;overflow:hidden;transition:background-color .9s cubic-bezier(.4,0,.2,1),color .9s;font-family:Inter,sans-serif;user-select:none}
+.hrx{position:relative;height:660px;overflow:hidden;transition:background-color .9s cubic-bezier(.4,0,.2,1),color .9s;font-family:Inter,sans-serif;user-select:none;touch-action:pan-y;cursor:grab}.hrx:active{cursor:grabbing}.hrx a{cursor:pointer}
 .hst{position:absolute;inset:0}
 .hw{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) scale(1.06);font-weight:800;font-size:clamp(120px,17.5cqi,300px);line-height:.8;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.42);opacity:0;transition:opacity .8s,transform 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .hw.on{opacity:1;transform:translate(-50%,-50%)}
-.hb{position:absolute;left:50%;top:46%;height:490px;transform:translate(-50%,-44%) rotate(9deg) scale(.86);opacity:0;transition:opacity .6s,transform 1s cubic-bezier(.2,.8,.2,1);z-index:2;pointer-events:none}
+.hb{position:absolute;left:50%;top:48%;height:520px;transform:translate(-50%,-44%) rotate(9deg) scale(.86);opacity:0;transition:opacity .6s,transform 1s cubic-bezier(.2,.8,.2,1);z-index:2;pointer-events:none}
 .hb.on{opacity:1;transform:translate(-50%,-50%) rotate(-4deg);transition-delay:.15s}
 .hb img{height:100%;width:auto;display:block;filter:drop-shadow(0 38px 38px rgba(40,20,10,.28)) drop-shadow(0 8px 10px rgba(40,20,10,.18));animation:hfl 6s ease-in-out infinite}
 @keyframes hfl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(1.2deg)}}
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 .hcl.on{opacity:1;transform:none;transition-delay:.45s}
 .hcl i{display:block;width:70px;height:1px;background:currentColor;position:relative}.hcl i::before{content:"";position:absolute;left:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:currentColor}
 .hcl span{font-family:'Anonymous Pro',monospace;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}.hcl em{font-style:normal;font-weight:400;opacity:.75;letter-spacing:.06em;text-transform:none}
-.hts{position:absolute;left:max(40px,calc((100% - 1280px)/2));bottom:118px;width:390px;height:330px;z-index:5}
+.hts{position:absolute;left:max(40px,calc((100% - 1280px)/2));bottom:84px;width:390px;height:330px;z-index:5}
 .htx{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:14px;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 .htx.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .35s,transform .9s .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .hm{font-family:'Anonymous Pro',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
@@ -223,7 +223,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 </sc-if>
 
-<div class="hrx" style="background:{{hc}};color:{{ht}}" ontouchstart="{{hts}}" ontouchend="{{hte}}">
+<div class="hrx" style="background:{{hc}};color:{{ht}}" onpointerdown="{{hts}}" onpointerup="{{hte}}">
 <div class="hst">
 <sc-for list="{{hp}}" as="p" hint-placeholder-count="4"><span class="{{p.wc}}" aria-hidden="true">{{p.word}}</span></sc-for>
 <i class="dr d1"></i><i class="dr d2"></i><i class="dr d3"></i><i class="dr d4"></i><i class="dr d5"></i><i class="dr d6"></i><i class="dr d7"></i>
@@ -241,11 +241,6 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div class="hbuy"><span class="hpr">{{p.price}}<small>{{p.vol}}</small></span><a href="{{p.href}}" class="hcta" onClick="{{p.go}}">{{p.cta}} <span>+</span></a></div>
 </div>
 </sc-for>
-</div>
-<div class="hsw">
-<button type="button" class="har" onClick="{{hPrev}}" aria-label="Предыдущее средство"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 6H2M7 1 2 6l5 5"></path></svg></button>
-<sc-for list="{{hp}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.dc}}" onClick="{{p.pick}}" aria-label="{{p.name}}"><img src="{{p.th}}" alt=""></button></sc-for>
-<button type="button" class="har" onClick="{{hNext}}" aria-label="Следующее средство"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h16M11 1l5 5-5 5"></path></svg></button>
 </div>
 </div>
 <div style="border-bottom:1px solid #E3E5EC">
@@ -486,7 +481,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { hi: 0, menu: false, cart: false, cn: 2, step: 0, ans: [], pm: false, sent: false, seo: false }; }
   renderVals() {
     const B = 'img/';
-    if (typeof window !== 'undefined' && !window.__hxT) { window.__hxT = setInterval(() => { if (Date.now() - (window.__hxU || 0) > 9000 && !document.hidden) this.setState({ hi: ((this.state.hi || 0) + 1) % 4 }); }, 6500); }
+    if (typeof window !== 'undefined' && !window.__hxT) { window.__hxT = setInterval(() => { if (Date.now() - (window.__hxU || 0) > 9000 && !document.hidden) this.setState({ hi: ((this.state.hi || 0) + 1) % 4 }); }, 6000); }
     const HP = [
       { word: 'Взгляд', kind: 'Крем для глаз', name: 'Пептидный крем для глаз', desc: 'Против морщин, отёков и тёмных кругов. Лёгкая текстура для кожи вокруг глаз.', tags: ['Пептиды', 'Кофеин', 'Витамин C'], price: 'от 1 190 ₽', vol: '15 мл', cta: 'В корзину', key: 'Пептиды + кофеин', key2: 'против отёков', bg: '#E8B9B4', fg: '#4A1A1F', img: '3a259bffcf4237772e8c6f881dadf361.webp', th: '470201a5e01729ea56e8f9bcdb3d397f.webp', alt: 'Пептидный крем для глаз FRNDLY BEAUTY, 15 мл' },
       { word: 'Лифтинг', kind: 'Сыворотка · ProAge', name: 'Сыворотка с ретиналем 0,1%', desc: 'Разглаживает морщины и подтягивает. Для зрелой кожи и первых возрастных изменений, подходит чувствительной.', tags: ['Ретиналь 0,1%', 'ProAge', 'Лифтинг'], price: 'Новинка', vol: '30 мл', cta: 'Узнать первой', key: 'Ретиналь 0,1%', key2: 'разглаживает морщины', bg: '#EDCB8E', fg: '#4A2E0C', img: '4fe984e9b81736e9f3442d115ec1e42a.webp', th: '52dde63cd4038896b4437c31ea981795.webp', alt: 'Сыворотка с ретиналем 0,1% FRNDLY BEAUTY, 30 мл' },
@@ -532,7 +527,7 @@ class Component extends DCLogic {
     const PM = [[C.yellow, 'Тоник с кислотами', 'Ватным диском после очищения'], [C.blue, 'Ультраувлажняющая сыворотка', 'На слегка влажную кожу'], [C.red, 'Пептидный крем для глаз', 'По контуру глаз'], [C.blue, 'Ультраувлажняющий крем', 'Последний шаг ухода']];
     const steps = (this.state.pm ? PM : AM).map((s, i) => ({ n: '0' + (i + 1), c: s[0], t: s[1], d: s[2] }));
     return {
-      hp: hp, hc: HP[hi].bg, ht: HP[hi].fg, hn: '0' + (hi + 1), hv: HP[hi].vol.toUpperCase(), hPrev: () => hgo(hi - 1), hNext: () => hgo(hi + 1), hts: (e) => { hx0.__tx = e.touches[0].clientX; }, hte: (e) => { const d = e.changedTouches[0].clientX - (hx0.__tx || 0); if (Math.abs(d) > 45) hgo(hi + (d < 0 ? 1 : -1)); },
+      hp: hp, hc: HP[hi].bg, ht: HP[hi].fg, hn: '0' + (hi + 1), hv: HP[hi].vol.toUpperCase(), hPrev: () => hgo(hi - 1), hNext: () => hgo(hi + 1), hts: (e) => { hx0.__tx = e.clientX; }, hte: (e) => { if (hx0.__tx == null) return; const d = e.clientX - hx0.__tx; hx0.__tx = null; if (Math.abs(d) > 50) hgo(hi + (d < 0 ? 1 : -1)); },
       menuOpen: this.state.menu, cartOpen: this.state.cart, cn: this.state.cn,
       openMenu: () => this.setState({ menu: true, cart: false }), openCart: () => this.setState({ cart: true, menu: false }), closeAll: () => this.setState({ menu: false, cart: false, search: false }), toTop: (e) => { if (e && e.preventDefault) e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       searchOpen: !!this.state.search, openSearch: () => { this.setState({ search: true, menu: false, cart: false, q: '' }); setTimeout(() => { const i = document.querySelector('.sp input'); if (i) i.focus(); }, 60); }, onQ: (e) => this.setState({ q: e && e.target ? e.target.value : '' }), sRes: sHit.slice(0, 8), sEmpty: !!sq && sHit.length === 0, sTitle: sq ? (sHit.length ? 'Найдено: ' + sHit.length : 'Результаты') : 'Популярное',
