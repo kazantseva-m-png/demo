@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Худи — MLLW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23F2BCCA%22/%3E%3Cpath d=%22M7 23l5-14h3l-5 14zm6 0l5-14h3l-5 14z%22 fill=%22%23111%22/%3E%3C/svg%3E">
+<style>
+.crumbs{padding:22px 0 0;font-size:13px;color:var(--mut)}.crumbs a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);padding:22px 0 40px;align-items:start}
+.gal{position:sticky;top:84px}
+.main{border-radius:36px;aspect-ratio:4/5;position:relative;overflow:hidden;transition:background .5s}
+.main img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:opacity .35s}
+.main img.hoodie{height:88%;width:auto;top:47%}
+.main img.det{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.th{width:78px;aspect-ratio:1;border-radius:16px;border:0;cursor:pointer;overflow:hidden;position:relative;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.th.on{outline-color:var(--ink)}
+.th img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:90%;width:auto}
+.th img.cover{width:100%;height:100%;object-fit:cover}
+.pinfo .new{display:inline-block;font:500 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#B4572E;margin-bottom:10px}
+.pinfo h1{font-size:clamp(38px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.pinfo .ph{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.02em;margin-top:10px;color:var(--mut)}
+.pinfo .pr{font-size:22px;font-weight:700;margin-top:22px}
+.pinfo .mood{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.45}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px;font-weight:600;font-size:15px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw a{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.sw a:hover{transform:scale(1.08)}.sw a.on{outline-color:var(--ink)}
+.szg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.szg button{height:56px;border-radius:16px;border:0;background:var(--soft);font-weight:600;font-size:16px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.szg button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.szg button.on{background:var(--ink);color:#fff}
+.szg.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cta{margin-top:22px;display:grid;gap:10px}
+.perks{margin-top:22px;display:grid;gap:12px;font-size:14px;color:var(--mut)}
+.perks div{display:flex;gap:10px;align-items:center}
+.perks svg{flex:none}
+.acc{margin-top:30px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:18px 30px 18px 0;font-weight:700;font-size:17px;position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-weight:400;font-size:24px;transition:transform .3s}
+.acc details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.acc p,.acc ul{padding:0 0 18px;color:var(--mut);font-size:15px;line-height:1.6}
+.acc ul{padding-left:18px}
+.more{padding:70px 0 0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,24%,280px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 0 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail a{scroll-snap-align:start}
+.rail .ph2{border-radius:24px;aspect-ratio:3/4;position:relative;overflow:hidden}
+.rail .ph2 img{position:absolute;left:50%;top:6%;height:84%;width:auto;transform:translateX(-50%);transition:transform .5s}
+.rail a:hover img{transform:translateX(-50%) translateY(-6px)}
+.rail b{display:block;margin-top:12px;font-size:16px}.rail span{color:var(--mut);font-size:14px}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:12px var(--pad);display:none;align-items:center;gap:14px;transform:translateY(100%);transition:transform .35s}
+.stick.show{transform:none}
+.stick b{font-size:15px}.stick span{font-size:13px;color:var(--mut)}
+.stick .btn{margin-left:auto;height:46px}
+@media(max-width:760px){.sw{gap:8px}.sw a{width:34px;height:34px}}
+@media(max-width:900px){.pp{grid-template-columns:1fr}.gal{position:static}.stick{display:flex}.foot{margin-bottom:70px}}
+</style></head><body>
+<main class="wrap">
+ <div class="crumbs"><a href="index.html">Главная</a> · <a href="catalog.html">Худи</a> · <span id="crumb"></span></div>
+ <div class="pp">
+  <div class="gal"><div class="main" id="main"></div><div class="thumbs" id="thumbs"></div></div>
+  <div class="pinfo">
+   <span class="new" id="new"></span>
+   <h1 id="title"></h1><div class="ph" id="phrase"></div>
+   <div class="pr" id="price"></div><p class="mood" id="mood"></p>
+   <div class="lbl"><span>Цвет: <span id="cname" class="muted"></span></span></div>
+   <div class="sw" id="sw"></div>
+   <div class="lbl"><span>Размер</span><a class="link" href="index.html#size" style="font-size:14px">Таблица размеров</a></div>
+   <div class="szg" id="szg"></div>
+   <div class="cta"><button class="btn full" id="add">Добавить в корзину</button><button class="btn ghost full" id="buy2">Купить два — доставка бесплатно</button></div>
+   <div class="perks">
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>Доставка 1–3 дня, от 9 000 ₽ — бесплатно</div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>Обмен и возврат в течение 14 дней</div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>Примерка при получении</div>
+   </div>
+   <div class="acc">
+    <details open><summary>О модели</summary><p id="about"></p></details>
+    <details><summary>Состав и уход</summary><ul><li>Футер трёхнитка с мягким начёсом</li><li>Хлопок 80%, полиэстер 20%</li><li>Стирка наизнанку при 30°, без отбеливателя</li><li>Утюжить с изнанки, принт не гладить</li></ul></details>
+    <details><summary>Посадка</summary><p>Свободный оверсайз-крой, спущенное плечо, капюшон без шнурков, карман-кенгуру, манжеты и низ на резинке. На фото — размер M.</p></details>
+   </div>
+  </div>
+ </div>
+ <section class="more"><p class="eyebrow">Другие настроения</p><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><h2 class="h2">Ещё фразы.</h2><div class="rail-nav"><button id="rp" aria-label="Назад"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="rn" aria-label="Вперёд"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail" id="rail"></div></section>
+</main>
+<div class="stick" id="stick"><div><b id="sname"></b><br><span id="sprice"></span></div><button class="btn" id="sadd">В корзину</button></div>
+<script src="app.js"></script>
+<script>
+mountChrome('product');
+const q=new URLSearchParams(location.search),c=byId(q.get('c')||'rose');let size=null;
+const $=id=>document.getElementById(id);
+document.title='Худи '+c.name+' «'+c.phrase+'» — MLLW';
+$('crumb').textContent='Худи '+c.name;$('title').textContent='Худи '+c.name;$('phrase').textContent='«'+c.phrase+'»';
+$('new').textContent=c.id==='rose'?'Новинка':'Дроп 01';$('price').textContent=fmt(PRICE);$('mood').textContent=c.mood;$('cname').textContent=c.name;
+$('about').textContent=`Пастельное худи цвета «${c.name.toLowerCase()}» с надписью «${c.phrase}» на груди. Мягкое, тёплое и с характером — ровно настолько, насколько нужно.`;
+$('sname').textContent='Худи '+c.name;$('sprice').textContent=fmt(PRICE);
+const bg=tint(c.hex,.45),V=[{t:'hoodie',src:`img/${c.id}.webp`,alt:'Худи '+c.name},{t:'det',src:`img/${c.id}_print.webp`,alt:'Надпись крупно'},{t:'hoodie',src:`img/${c.id}_plain.webp`,alt:'Худи '+c.name+' без надписи'}];
+$('main').style.background=bg;
+function show(i){$('main').innerHTML=`<img class="${V[i].t}" src="${V[i].src}" alt="${V[i].alt}">`;[...$('thumbs').children].forEach((t,k)=>t.classList.toggle('on',k===i))}
+$('thumbs').innerHTML=V.map((v,i)=>`<button class="th" style="background:${bg}" aria-label="${v.alt}"><img class="${v.t==='det'?'cover':''}" src="${v.src}" alt=""></button>`).join('');
+[...$('thumbs').children].forEach((t,i)=>t.onclick=()=>show(i));show(0);
+let sx=null;$('main').addEventListener('pointerdown',e=>sx=e.clientX);$('main').addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){const cur=[...$('thumbs').children].findIndex(t=>t.classList.contains('on'));show((cur+(d<0?1:-1)+V.length)%V.length)}});
+$('sw').innerHTML=COLORS.map(x=>`<a href="product.html?c=${x.id}" class="${x.id===c.id?'on':''}" style="background:${x.hex}" title="${x.name}" aria-label="${x.name}"></a>`).join('');
+$('szg').innerHTML=SIZES.map(s=>`<button>${s}</button>`).join('');
+[...$('szg').children].forEach(b=>b.onclick=()=>{size=b.textContent;[...$('szg').children].forEach(x=>x.classList.toggle('on',x===b))});
+function add(btn,n){if(!size){const g=$('szg');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');g.scrollIntoView({behavior:'smooth',block:'center'});return}
+ for(let i=0;i<n;i++)addToCart(c.id,size);const t=btn.textContent;btn.classList.add('ok');btn.textContent='Добавлено ✓';setTimeout(()=>{btn.classList.remove('ok');btn.textContent=t},1500)}
+$('add').onclick=()=>add($('add'),1);$('buy2').onclick=()=>{add($('buy2'),2);if(size)setTimeout(()=>$('drawer').classList.add('open'),500)};$('sadd').onclick=()=>add($('sadd'),1);
+$('rail').innerHTML=COLORS.filter(x=>x.id!==c.id).map(x=>`<a href="product.html?c=${x.id}"><div class="ph2" style="background:${tint(x.hex,.45)}"><img src="img/${x.id}.webp" alt="Худи ${x.name}" loading="lazy" draggable="false"></div><b>«${x.phrase}»</b><span>Худи ${x.name} · ${fmt(PRICE)}</span></a>`).join('');
+railify($('rail'),$('rp'),$('rn'));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('has-stick');
+new IntersectionObserver(es=>$('stick').classList.toggle('show',!es[0].isIntersecting)).observe($('add'));
+</script>
+</body></html>

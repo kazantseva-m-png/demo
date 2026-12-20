@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог худи — MLLW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23F2BCCA%22/%3E%3Cpath d=%22M7 23l5-14h3l-5 14zm6 0l5-14h3l-5 14z%22 fill=%22%23111%22/%3E%3C/svg%3E">
+<style>
+.top{padding:clamp(40px,7vw,80px) 0 28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chip{height:40px;padding:0 18px;border-radius:20px;border:0;background:var(--soft);font-weight:600;font-size:14px;cursor:pointer;transition:background .25s,color .25s;display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--ink);color:#fff}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.count{margin-left:auto;align-self:center;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px);padding-bottom:40px}
+.pc{display:block;transition:opacity .35s,transform .35s}
+.pc.hide{display:none}
+.ph{position:relative;border-radius:var(--r);aspect-ratio:3/4;overflow:hidden}
+.ph img{position:absolute;left:50%;top:5%;height:86%;width:auto;transform:translateX(-50%);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph img.alt{opacity:0}
+.pc:hover .ph img.main{opacity:0}.pc:hover .ph img.alt{opacity:1}
+.pc:hover .ph img{transform:translateX(-50%) translateY(-6px)}
+.tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.85);border-radius:12px;padding:6px 10px;font:500 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.qa{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08);transition:transform .2s;z-index:4}
+.qa:hover{transform:scale(1.08)}
+.pi{padding:14px 4px 0}
+.pi b{display:block;font-size:17px;letter-spacing:-.02em}
+.pi span{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.pi .pr{color:var(--ink);font-weight:600;margin-top:8px}
+.promo{grid-column:1/-1;border-radius:var(--r);background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;margin:10px 0}
+.promo h3{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.promo p{color:#A1A1A6;margin-top:12px;font-size:16px;line-height:1.45}
+.promo .btn{background:#fff;color:var(--ink);flex:none}
+@media(max-width:760px){.promo{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.count{width:100%;margin:6px 0 0}}
+</style></head><body>
+<main class="wrap">
+ <div class="top"><p class="eyebrow rv">Каталог</p><h1 class="h1 rv d1">Худи.</h1>
+  <p class="lead rv d2" style="margin-top:16px">Восемь цветов, восемь фраз, одна мягкость. Наведите на карточку, чтобы посмотреть надпись ближе.</p>
+  <div class="chips rv d3" id="chips"></div></div>
+ <div class="grid" id="grid"></div>
+</main>
+<script src="app.js"></script>
+<script>
+mountChrome('catalog');
+const F=[['all','Все'],['warm','Тёплые'],['cool','Холодные'],['neutral','Нейтральные']];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+chips.innerHTML=F.map(([k,n],i)=>`<button class="chip${i?'':' on'}" data-f="${k}">${n}</button>`).join('')+'<span class="count" id="count"></span>';
+const cards=COLORS.map((c,i)=>`<a class="pc rv d${i%4}" data-t="${c.temp}" href="product.html?c=${c.id}">
+ <div class="ph" style="background:${tint(c.hex,.45)}">${i===0?'<span class="tag">Новинка</span>':''}
+  <img class="main" src="img/${c.id}.webp" alt="Худи ${c.name}" loading="lazy"><img class="alt" src="img/${c.id}_print.webp" alt="" loading="lazy" style="top:18%;height:64%">
+  <button class="qa" data-id="${c.id}" aria-label="Быстро добавить в корзину">+</button></div>
+ <div class="pi"><b>Худи ${c.name}</b><span>«${c.phrase}»</span><span class="pr">${fmt(PRICE)}</span></div></a>`);
+cards.splice(4,0,`<div class="promo rv" id="promo"><div><p class="eyebrow" style="color:#A1A1A6">Два худи</p><h3>Одно — себе.<br>Второе — тому, кому нужно «обними».</h3><p>От двух худи доставка бесплатно.</p></div><a class="btn" href="product.html?c=peach">Худи Персик</a></div>`);
+grid.innerHTML=cards.join('');
+function apply(f){let n=0;grid.querySelectorAll('.pc').forEach(p=>{const on=f==='all'||p.dataset.t===f;p.classList.toggle('hide',!on);if(on){n++;p.classList.add('in')}});
+ document.getElementById('promo').style.display=f==='all'?'':'none';document.getElementById('count').textContent=n+' '+(n===1?'модель':n<5?'модели':'моделей')}
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));apply(b.dataset.f)};
+grid.addEventListener('click',e=>{const q=e.target.closest('.qa');if(!q)return;e.preventDefault();e.stopPropagation();sizePop(q,q.dataset.id)});
+apply('all');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});grid.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body></html>

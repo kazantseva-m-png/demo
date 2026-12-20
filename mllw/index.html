@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLLW — мягкие худи с характером</title>
+<meta name="description" content="MLLW — оверсайз-худи из мягкого футера в восьми пастельных цветах. У каждого цвета своя фраза.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23F2BCCA%22/%3E%3Cpath d=%22M7 23l5-14h3l-5 14zm6 0l5-14h3l-5 14z%22 fill=%22%23111%22/%3E%3C/svg%3E">
+<meta property="og:title" content="MLLW — мягкие худи с характером"><meta property="og:description" content="Восемь пастельных цветов, у каждого своя фраза. Демо-сайт магазина."><meta property="og:image" content="img/rose.webp">
+<style>
+.hero{background:var(--bg,#F9DDE5);transition:background .6s ease;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative;padding-top:68px}
+.dots{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);padding:14px 16px 0}
+.dot{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:500 10px 'JetBrains Mono',monospace;opacity:.55;transition:opacity .3s}
+.dot span{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:2px solid transparent;outline-offset:3px;transition:outline-color .3s}
+.dot.on{opacity:1}.dot.on span{outline-color:var(--ink)}
+.meta{display:flex;justify-content:space-between;padding:18px var(--pad) 0;opacity:.6}
+.stage{position:relative;flex:1;min-height:clamp(330px,52vh,560px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.rod{position:absolute;left:0;right:0;top:22px;height:5px;border-radius:3px;background:linear-gradient(#f4f4f6,#b9bcc3 60%,#8e929a);box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.track{position:absolute;inset:0}
+.hd{position:absolute;left:50%;top:16px;height:calc(100% - 40px);aspect-ratio:982/1200;transform-origin:51% 1%;will-change:transform}
+.hd img{width:100%;height:100%;pointer-events:none;transform-origin:51% 1%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.12))}
+.hd.sw img{animation:swing 1.6s cubic-bezier(.3,.6,.3,1)}
+/* предупреждение перед автосменой: раскачка с разгоном */
+.hd.warn img{animation:warn 1.1s cubic-bezier(.4,0,.6,1)}
+@keyframes warn{0%{transform:rotate(0)}12%{transform:rotate(1deg)}24%{transform:rotate(-1.2deg)}36%{transform:rotate(1.8deg)}48%{transform:rotate(-2.2deg)}60%{transform:rotate(3deg)}72%{transform:rotate(-3.6deg)}84%{transform:rotate(4.4deg)}100%{transform:rotate(-1deg)}}
+.prog{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:6px;z-index:20}
+.prog i{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.18);transition:width .4s,background .4s;overflow:hidden;position:relative}
+.prog i.on{width:34px;background:rgba(0,0,0,.14)}
+.prog i.on:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55);transform-origin:left;transform:scaleX(0);animation:fill var(--dur,6s) linear forwards}
+.prog.paused i.on:after{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes swing{18%{transform:rotate(var(--s,5deg))}40%{transform:rotate(calc(var(--s,5deg)*-.55))}62%{transform:rotate(calc(var(--s,5deg)*.28))}82%{transform:rotate(calc(var(--s,5deg)*-.1))}100%{transform:rotate(0)}}
+.info{text-align:center;padding:4px 20px 0}
+.name{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.name .w{display:inline-block;transition:opacity .25s,transform .25s}.name .w.out{opacity:0;transform:translateY(8px)}
+.price{margin-top:10px;font-size:15px;font-weight:500;opacity:.75}
+.buy{width:min(420px,calc(100% - 36px));margin:18px auto 0}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .3s,margin .4s}
+.buy.open .szs{max-height:60px;opacity:1;margin-bottom:10px}
+.sz{height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.75);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.sz.on{background:var(--ink);color:#fff}
+.hint{display:flex;justify-content:center;gap:12px;opacity:.5;margin:16px 0 26px}
+.arr{position:absolute;top:45%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.65);cursor:pointer;display:grid;place-items:center;z-index:30}
+.arr.l{left:var(--pad)}.arr.r{right:var(--pad)}
+.phrase-big{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;margin-top:6px;opacity:.75}
+@media(max-width:760px){.arr{display:none}.dot span{width:24px;height:24px}.dots{gap:6px}.dot{font-size:9px}}
+</style></head><body>
+
+<section class="hero" id="hero">
+ <div class="dots" id="dots"></div>
+ <div class="meta mono"><span>Дроп 01</span><span>Мягкий футер · оверсайз</span></div>
+ <div class="stage" id="stage"><div class="rod"></div><div class="track" id="track"></div><div class="prog" id="prog"></div>
+  <button class="arr l" id="pv" aria-label="Предыдущий цвет"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arr r" id="nx" aria-label="Следующий цвет"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="info"><h1 class="name"><span class="w" id="nm"></span></h1><div class="price" id="pr"></div></div>
+ <div class="buy" id="buy"><div class="szs" id="szs"></div><button class="btn full" id="bb">Выбрать размер →</button></div>
+ <div class="hint mono"><span>←</span>листайте<span>→</span></div>
+</section>
+
+<section class="sec center" id="about"><div class="wrap">
+ <p class="eyebrow rv">MLLW · дроп 01</p>
+ <h2 class="h1 rv d1">Одно худи.<br><span class="grad">Восемь настроений.</span></h2>
+ <p class="lead rv d2" style="margin-top:24px">Мягкий футер, свободный крой и фраза на груди, которая скажет всё за вас. Выберите цвет под настроение — или сразу два.</p>
+ <div class="rv d3" style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="catalog.html">Смотреть все</a><a class="btn ghost" href="#size">Подобрать размер</a></div>
+</div></section>
+
+
+
+<section class="sec" id="colors" style="padding-top:0"><div class="wrap">
+ <p class="eyebrow rv">Цвета</p>
+ <h2 class="h2 rv d1">Найдите своё.</h2>
+ <div class="mosaic" id="mosaic"></div>
+</div></section>
+
+
+<section class="sec" id="make" style="padding-top:0"><div class="wrap">
+ <p class="eyebrow rv">Создай своё</p>
+ <h2 class="h2 rv d1">Ваши слова.<br>Наше худи.</h2>
+ <p class="lead rv d2" style="margin-top:18px">Напишите свою фразу — шутку, имя, дату или девиз. Мы напечатаем её на худи любого цвета.</p>
+ <div class="make">
+  <div class="mk-stage rv" id="mkStage"><div class="mk-h"><img id="mkImg" src="img/rose_plain.webp" alt="Худи со своей надписью"><div class="mk-t" id="mkT"><div class="sm" id="mkSm">MLLW · дроп 01</div><div class="bg" id="mkBg"><span id="mkTx"></span><span class="cur"></span></div></div></div></div>
+  <div class="mk-form rv d1">
+   <label for="mkIn">Ваша надпись</label>
+   <div class="mk-in"><input id="mkIn" maxlength="14" placeholder="Например: НЕ ТРОГАЙ" autocomplete="off"><span id="mkCnt">0/14</span></div>
+   <div class="mk-ideas" id="mkIdeas"></div>
+   <label>Цвет: <span class="muted" id="mkCn"></span></label>
+   <div class="mk-sw" id="mkSw"></div>
+   <label>Размер</label>
+   <div class="mk-sz" id="mkSz"></div>
+   <div class="mk-price"><b><span id="mkPr"></span></b><span class="muted">худи + своя надпись</span></div>
+   <button class="btn full" id="mkAdd">Добавить в корзину</button>
+   <p class="muted small" style="margin-top:12px">До 14 символов. Печатаем за 2–3 дня, макет пришлём на согласование.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <p class="eyebrow rv">Почему MLLW</p>
+ <h2 class="h2 rv d1">Мягко снаружи.<br>Продумано внутри.</h2>
+ <div class="bento">
+  <div class="card c4 rv" style="background:#F9DDE5"><div><h3>Футер с мягким начёсом</h3><p>Плотный, но не тяжёлый. Тепло без лишнего объёма — носите отдельно или под куртку.</p></div><img class="pic" src="img/rose_plain.webp" alt="" loading="lazy"></div>
+  <div class="card c2 dark rv d1"><div class="big">S<span class="dash">–</span>XL</div><div><h3>Оверсайз без сюрпризов</h3><p>Свободный крой во всех размерах. Сомневаетесь — берите свой обычный.</p></div></div>
+  <div class="card c2 rv"><div class="big">8</div><div><h3>пастельных цветов</h3><div class="dots8" id="dots8"></div></div></div>
+  <div class="card c2 rv d1"><div class="big">0</div><div><h3>трещин на принте</h3><p>Надпись эластичная и тянется вместе с тканью.</p></div></div>
+  <div class="card c2 rv d2" style="background:#E6EEFB"><div class="big">1<span class="dash">–</span>3</div><div><h3>дня — доставка</h3><p>По городу и в пункты выдачи. Бесплатно от двух худи.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="size" style="padding-top:0"><div class="wrap">
+ <p class="eyebrow rv">Размеры</p>
+ <h2 class="h2 rv d1">Свой размер — за минуту.</h2>
+ <p class="lead rv d2" style="margin-top:18px">Худи свободного кроя. Если любите посвободнее — возьмите на размер больше.</p>
+ <table class="sizes-t rv d2"><thead><tr><th>Размер</th><th>Рост, см</th><th>Обхват груди, см</th><th>Длина изделия, см</th></tr></thead>
+ <tbody><tr><td>S</td><td>155–165</td><td>до 92</td><td>66</td></tr><tr><td>M</td><td>165–175</td><td>92–100</td><td>69</td></tr><tr><td>L</td><td>170–182</td><td>100–108</td><td>72</td></tr><tr><td>XL</td><td>178–190</td><td>108–116</td><td>75</td></tr></tbody></table>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+ <p class="eyebrow rv">Вопросы</p>
+ <h2 class="h2 rv d1">Коротко о важном.</h2>
+ <div class="faq rv d2">
+  <details open><summary>Как быстро доставите?</summary><p>За 1–3 дня курьером или в пункт выдачи. Доставка — 350 ₽, от 9 000 ₽ бесплатно.</p></details>
+  <details><summary>Можно примерить и вернуть?</summary><p>Да. Примерьте при получении, а если не подошло — вернём деньги или обменяем размер в течение 14 дней.</p></details>
+  <details><summary>Как стирать, чтобы надпись жила долго?</summary><p>Наизнанку, при 30°, без отбеливателя. Сушить в расправленном виде, утюжить с изнанки.</p></details>
+  <details><summary>Будут другие цвета и фразы?</summary><p>Да, готовим дроп 02. Подпишитесь ниже — напишем первыми.</p></details>
+ </div>
+</div></section>
+
+<section class="wrap"><div class="sub rv">
+ <p class="eyebrow">Дроп 02 скоро</p>
+ <h2 class="h2">Узнайте первыми.</h2>
+ <p class="lead" style="margin:16px auto 0">Новые цвета, новые фразы и закрытая скидка для подписчиков.</p>
+ <form class="subf" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;lead&quot; style=&quot;margin:auto&quot;>Готово! Это демо, письмо не придёт 🙂</p>'"><input type="email" required placeholder="Ваш e-mail" aria-label="E-mail"><button class="btn">Подписаться</button></form>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+mountChrome('home');
+const N=COLORS.length;let cur=0,drag=0,size=null;
+const $=id=>document.getElementById(id),track=$('track'),stage=$('stage'),hero=$('hero');
+COLORS.forEach((c,i)=>{const d=document.createElement('div');d.className='hd';d.innerHTML=`<img src="img/${c.id}.webp" alt="Худи ${c.name} — «${c.phrase}»" draggable="false">`;track.append(d);
+ const b=document.createElement('button');b.className='dot';b.style.setProperty('--c',c.hex);b.innerHTML=`<span></span>${c.name}`;b.onclick=()=>{hold(9000);go(i)};$('dots').append(b)});
+SIZES.forEach(s=>{const b=document.createElement('button');b.className='sz';b.textContent=s;b.onclick=()=>{size=s;[...$('szs').children].forEach(x=>x.classList.toggle('on',x===b));setBtn()};$('szs').append(b)});
+const items=[...track.children];
+const gap=()=>Math.min(stage.clientWidth*(innerWidth<760?.62:.26),stage.clientHeight*.78);
+function layout(anim){const g=gap(),dx=drag/g;items.forEach((el,i)=>{let o=((i-cur+N+N/2)%N)-N/2+dx;const a=Math.abs(o),s=Math.max(.62,1-a*.3);
+ el.style.transition=anim?'transform .55s cubic-bezier(.22,.8,.3,1),opacity .4s':'none';el.style.transform=`translateX(calc(-51% + ${o*g}px)) scale(${s})`;el.style.opacity=a>2.6?0:1;el.style.zIndex=10-Math.round(a)})}
+function setBtn(){const b=$('bb');b.classList.remove('ok');if(!$('buy').classList.contains('open')){b.disabled=false;b.textContent='Выбрать размер →'}else if(!size){b.disabled=true;b.textContent='Выберите размер'}else{b.disabled=false;b.textContent='В корзину +'}}
+function go(i,dir){const prev=cur;cur=(i+N)%N;const c=COLORS[cur];hero.style.setProperty('--bg',tint(c.hex,.5));
+ [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+ const nm=$('nm');nm.classList.add('out');setTimeout(()=>{nm.textContent='Худи '+c.name;nm.classList.remove('out')},180);$('pr').textContent=fmt(PRICE)+' · «'+c.phrase+'»';
+ if(prev!==cur||dir){const s=(dir||(cur>prev?1:-1))>0?-6:6;items.forEach(el=>{el.classList.remove('sw');el.style.setProperty('--s',s+'deg');void el.offsetWidth;el.classList.add('sw')})}
+ layout(true);if(typeof arm==='function'&&!paused)arm()}
+$('prog').innerHTML=COLORS.map(()=>'<i></i>').join('');
+/* автосмена: 6 с показа → раскачка с разгоном → смахивание к следующему */
+const DUR=4100;let tmr=null,wtmr=null,paused=false,visible=true;
+function resetProg(){[...$('prog').children].forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===cur)});$('prog').style.setProperty('--dur',DUR/1000+'s')}
+function arm(){clearTimeout(tmr);clearTimeout(wtmr);if(paused||!visible||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ resetProg();wtmr=setTimeout(()=>{const el=items[cur];el.classList.remove('sw','warn');void el.offsetWidth;el.classList.add('warn')},DUR-1100);
+ tmr=setTimeout(()=>{items[cur].classList.remove('warn');go(cur+1,1)},DUR)}
+function hold(ms){paused=true;$('prog').classList.add('paused');clearTimeout(tmr);clearTimeout(wtmr);items.forEach(e=>e.classList.remove('warn'));clearTimeout(hold.t);hold.t=setTimeout(()=>{paused=false;$('prog').classList.remove('paused');arm()},ms)}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?arm():(clearTimeout(tmr),clearTimeout(wtmr))},{threshold:.3}).observe(hero);
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;visible?arm():(clearTimeout(tmr),clearTimeout(wtmr))});
+$('pv').onclick=()=>{hold(9000);go(cur-1,-1)};$('nx').onclick=()=>{hold(9000);go(cur+1,1)};
+$('bb').onclick=()=>{hold(15000);const buy=$('buy');if(!buy.classList.contains('open')){buy.classList.add('open');setBtn();return}
+ if(!size)return;const b=$('bb');b.disabled=true;b.textContent='Добавляем…';
+ setTimeout(()=>{addToCart(COLORS[cur].id,size);b.disabled=false;b.classList.add('ok');b.textContent='Добавлено ✓';setTimeout(()=>{buy.classList.remove('open');size=null;[...$('szs').children].forEach(x=>x.classList.remove('on'));setBtn()},1600)},500)};
+let sx=null,moved=false;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.arr'))return;hold(9000);sx=e.clientX;moved=false;stage.setPointerCapture(e.pointerId);stage.classList.add('drag')});
+stage.addEventListener('pointermove',e=>{if(sx===null)return;drag=e.clientX-sx;if(Math.abs(drag)>4)moved=true;layout(false)});
+const end=e=>{if(sx===null)return;stage.classList.remove('drag');const g=gap();let k=Math.round(-drag/g);if(!k&&Math.abs(drag)>40)k=drag<0?1:-1;drag=0;sx=null;
+ if(k)go(cur+k,k);else if(!moved){const r=stage.getBoundingClientRect(),x=e.clientX-r.left-r.width/2;if(Math.abs(x)>g*.5)go(cur+(x>0?1:-1),x>0?1:-1);else location.href='product.html?c='+COLORS[cur].id}else layout(true)};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key.startsWith('Arrow'))hold(9000);if(e.key==='ArrowLeft')go(cur-1,-1);if(e.key==='ArrowRight')go(cur+1,1)});
+addEventListener('resize',()=>layout(false));
+go(0,1);
+
+/* мозаика, бегущая строка, точки */
+$('mosaic').innerHTML=COLORS.map((c,i)=>`<a class="tile rv d${i%4}" href="product.html?c=${c.id}" style="background:${tint(c.hex,.45)}"><img src="img/${c.id}.webp" alt="Худи ${c.name} «${c.phrase}»" loading="lazy"><span class="pp">${fmt(PRICE)}</span></a>`).join('');
+
+$('dots8').innerHTML=COLORS.map(c=>`<i style="background:${c.hex}" title="${c.name}"></i>`).join('');
+
+/* создай своё: печатная машинка */
+(()=>{const st=$('mkStage'),img=$('mkImg'),tx=$('mkTx'),bg=$('mkBg'),inp=$('mkIn');let col=COLORS[0],sz=null,user=false;
+ $('mkPr').textContent=fmt(PRICE+CUSTOM);
+ const ideas=['НЕ ТРОГАЙ','ЛУЧШАЯ МАМА','КОФЕ, ПОТОМ ВСЁ','ЛЮБЛЮ СУББОТУ','2026','ТИХИЙ ЧАС'];
+ $('mkIdeas').innerHTML=ideas.slice(0,4).map(t=>`<button type="button">${t}</button>`).join('');
+ $('mkIdeas').onclick=e=>{const b=e.target.closest('button');if(!b)return;user=true;inp.value=b.textContent;set(inp.value)};
+ function fit(){const n=Math.max(tx.textContent.length,4);bg.style.setProperty('--fs',Math.min(st.clientWidth*.34*.92/(n*.62),st.clientWidth*.075)+'px')}
+ function set(t){tx.textContent=t.toUpperCase();$('mkCnt').textContent=inp.value.length+'/14';fit()}
+ function color(c){col=c;st.style.background=tint(c.hex,.45);img.style.opacity=.3;setTimeout(()=>{img.src=`img/${c.id}_plain.webp`;img.onload=()=>img.style.opacity=1},150);$('mkCn').textContent=c.name;[...$('mkSw').children].forEach(b=>b.classList.toggle('on',b.dataset.id===c.id))}
+ $('mkSw').innerHTML=COLORS.map(c=>`<button data-id="${c.id}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('');
+ $('mkSw').onclick=e=>{const b=e.target.closest('button');if(b)color(byId(b.dataset.id))};
+ $('mkSz').innerHTML=SIZES.map(s=>`<button type="button">${s}</button>`).join('');
+ $('mkSz').onclick=e=>{const b=e.target.closest('button');if(!b)return;sz=b.textContent;[...$('mkSz').children].forEach(x=>x.classList.toggle('on',x===b))};
+ inp.addEventListener('focus',()=>{if(!user){user=true;inp.value='';set('')}});
+ inp.addEventListener('input',()=>{user=true;set(inp.value)});
+ $('mkAdd').onclick=()=>{const t=(inp.value||'').trim();if(!t){inp.focus();return}if(!sz){const g=$('mkSz');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');return}
+  addToCart(col.id,sz,t.toUpperCase());const b=$('mkAdd');b.classList.add('ok');b.textContent='Добавлено ✓';setTimeout(()=>{b.classList.remove('ok');b.textContent='Добавить в корзину'},1500)};
+ color(COLORS[0]);
+ // машинка: печатает примеры, пока человек не начал писать сам
+ let k=0;(async function loop(){const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  while(!user){const w=ideas[k++%ideas.length];
+   for(let i=1;i<=w.length&&!user;i++){set(w.slice(0,i));await sleep(90+Math.random()*70)}
+   await sleep(1300);
+   for(let i=w.length;i>=0&&!user;i--){set(w.slice(0,i));await sleep(35)}
+   if(!user){color(COLORS[k%COLORS.length]);await sleep(350)}}})();
+ addEventListener('resize',fit);
+})();
+
+document.querySelectorAll('#mosaic .rv').forEach(el=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:.1}).observe(el));
+</script>
+</body></html>
