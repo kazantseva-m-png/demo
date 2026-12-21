@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТУК·ТУК — фабрика деревянных игрушек</title>
+<meta name="description" content="Более 1 400 моделей деревянных развивающих игрушек от фабрики: покупайте на сайте с гравировкой имени или берите оптом для магазина и маркетплейсов.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23E8D3B5%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%232B2520%22%3ET%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="ТУК·ТУК — фабрика деревянных игрушек"><meta property="og:image" content="img/raduga.webp">
+</head><body>
+
+<section class="hero"><div class="wrap">
+ <div class="blocks" id="blocks" aria-label="ТУК·ТУК"></div>
+ <p class="tap">нажмите на кубик 🔊</p>
+ <div class="htxt">
+  <h1 class="h1 only-r">Игрушки, которые<br>слышно: тук‑тук.</h1>
+  <h1 class="h1 only-o">Деревянные игрушки<br>от фабрики — оптом.</h1>
+  <p class="lead only-r">Делаем развивающие игрушки из бука и берёзы и красим их сами — пастельными красками на водной основе. Покупайте прямо у фабрики: с гравировкой имени и в подарочной упаковке.</p>
+  <p class="lead only-o">Больше 1 400 моделей, отгрузка от 3 дней, скидка до 10% от объёма. А продавцам маркетплейсов — готовые фото и инфографика для карточек.</p>
+  <div class="hact only-r"><a class="btn" href="#catalog">Выбрать игрушку</a><a class="btn ghost" href="#gift">Подобрать подарок</a></div>
+  <div class="hact only-o"><a class="btn" href="#catalog">Собрать заявку</a><a class="btn ghost" href="#price">Скачать прайс</a></div>
+ </div>
+ <div class="stats">
+  <div class="stat rv"><b data-n="1400" data-suf="+">1 400+</b><span>моделей игрушек от 0 до 5 лет</span></div>
+  <div class="stat rv d1"><b data-n="12" data-suf=" лет">12 лет</b><span>делаем игрушки сами, от доски до упаковки</span></div>
+  <div class="stat rv d2 only-r"><b>0 ₽</b><span>доставка от 3 000 ₽ и подарочная упаковка</span></div>
+  <div class="stat rv d2 only-o"><b>от 3 дней</b><span>отгрузка со склада фабрики</span></div>
+  <div class="stat rv d3 only-r"><b>+390 ₽</b><span>гравировка имени — только на сайте</span></div>
+  <div class="stat rv d3 only-o"><b data-n="10" data-pre="−" data-suf="%">−10%</b><span>скидка от 150 000 ₽ в заказе</span></div>
+ </div>
+</div></section>
+
+<section class="sec" id="catalog" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Каталог</p>
+ <h2 class="h2 rv d1 only-r">Выберите игрушку.</h2>
+ <h2 class="h2 rv d1 only-o">Оптовый каталог.</h2>
+ <p class="lead rv d2 only-o" style="margin-top:14px">Цена за штуку, заказ кратно упаковке. Добавляйте в заявку — скидка посчитается сама.</p>
+ <div class="fbar rv d2" id="fbar"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec only-r" id="gift" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Подарок за 3 вопроса</p>
+ <h2 class="h2 rv d1">Не знаете, что подарить?</h2>
+ <div class="gift">
+  <div class="q rv" id="q">
+   <h3><i>1</i>Сколько лет ребёнку?</h3><div class="opts" data-g="age"></div>
+   <h3><i>2</i>Что хочется развивать?</h3><div class="dd" id="gSk"><button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span>Моторику</span></button><ul class="dd-l" role="listbox"><li role="option" data-v="motor" class="on">Моторику</li><li role="option" data-v="logic">Логику</li><li role="option" data-v="fantasy">Фантазию</li><li role="option" data-v="focus">Внимание</li><li role="option" data-v="speech">Речь</li></ul></div>
+   <h3><i>3</i>Бюджет</h3><div class="opts" data-g="b"></div>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
+</div></section>
+
+<section class="sec only-r" id="engrave" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Только на сайте</p>
+ <h2 class="h2 rv d1">Гравировка имени.</h2>
+ <div class="eng">
+  <div class="eng-st rv"><div class="plank"><span id="engT">Маша</span></div></div>
+  <div class="eng-f rv d1">
+   <p class="lead">Выжжем имя на любой игрушке: на подставке радуги, крыше домика, бортике счётов. Подарок, который не перепутаешь ни с чьим.</p>
+   <label for="engIn">Имя или короткая надпись</label>
+   <input id="engIn" maxlength="12" value="Маша" autocomplete="off">
+   <label>На чём выжечь</label>
+   <div class="on-what" id="engOn"></div>
+   <div style="display:flex;align-items:baseline;gap:10px;margin:24px 0 14px"><b style="font:900 26px Montserrat,Inter" id="engP"></b><span style="color:var(--mut)">с гравировкой</span></div>
+   <button class="btn full" id="engAdd">Добавить в корзину</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec only-o" id="opt" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Условия опта</p>
+ <h2 class="h2 rv d1">Просто, как кубики.</h2>
+ <div class="terms">
+  <div class="term rv"><b>15 000 ₽</b><h3>Минимальный заказ</h3><p>Можно собрать из любых моделей, кратно упаковке.</p></div>
+  <div class="term rv d1"><b>3 дня</b><h3>Отгрузка</h3><p>Со склада фабрики любой ТК по России или до вашего склада маркетплейса.</p></div>
+  <div class="term rv d2"><b>14 дней</b><h3>Отсрочка</h3><p>Постоянным партнёрам — со второго заказа.</p></div>
+ </div>
+ <div class="tiers rv" id="price">
+  <div class="tsum"><div><h3 style="font-size:20px">Ваша заявка</h3><p style="color:var(--mut);margin-top:6px" id="tNote">Добавьте игрушки из каталога</p></div><b id="tSum">0 ₽</b></div>
+  <div class="bar"><i id="tBar" style="width:0"></i></div>
+  <div class="marks"><span style="left:0">0 ₽</span><span style="left:10%">мин. 15 000 ₽</span><span style="left:33.3%">−5% от 50 000 ₽</span><span style="left:100%">−10% от 150 000 ₽</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="document.getElementById('drawer').classList.add('open')">Открыть заявку</button><button class="btn soft" id="csv">Скачать прайс (CSV)</button></div>
+ </div>
+ <div class="mp-band rv" id="mp">
+  <div><p class="eb" style="color:#F2E1A2">Продаёте на маркетплейсах?</p><h2 class="h2" style="color:#fff">Карточки — уже готовы.</h2>
+   <p>Берёте игрушки у нас — получаете всё, чтобы завести товар на Wildberries и Ozon в тот же день. Бесплатно для партнёров.</p></div>
+  <ul><li><em>01</em>Фото товара на светлом фоне 3:4</li><li><em>02</em>Инфографика для первых слайдов</li><li><em>03</em>Описания и характеристики под поиск</li><li><em>04</em>Сертификаты и документы для загрузки</li></ul>
+ </div>
+</div></section>
+
+<section class="sec" id="factory" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Фабрика</p>
+ <h2 class="h2 rv d1">Сами пилим, шлифуем<br>и красим.</h2>
+ <p class="lead rv d2" style="margin-top:14px">Каждая игрушка проходит через руки мастера: от доски до последнего слоя краски. Поэтому мы спокойно отвечаем за то, что даём детям в руки.</p>
+ <div class="fac">
+  <figure class="rv"><img src="img/ceh.webp" alt="Цех фабрики" loading="lazy"><figcaption>Цех: бук и берёза из соседних регионов</figcaption></figure>
+  <figure class="rv d1"><img src="img/pokraska.webp" alt="Покраска игрушки вручную" loading="lazy"><figcaption>Красим вручную</figcaption></figure>
+  <figure class="rv d2"><img src="img/sushka.webp" alt="Сушка окрашенных деталей" loading="lazy"><figcaption>Сушим сутки, проверяем каждую деталь</figcaption></figure>
+ </div>
+ <div class="safe">
+  <div class="rv"><b>Краски на водной основе</b>Без запаха, безопасны, если игрушку пробуют на зуб.</div>
+  <div class="rv d1"><b>Шлифовка в 3 этапа</b>Ни заусенцев, ни острых углов.</div>
+  <div class="rv d2"><b>Сертификат ЕАЭС</b>Соответствие ТР ТС 008/2011 «О безопасности игрушек».</div>
+  <div class="rv d3"><b>Проверка детали</b>Мелкие детали только в игрушках 3+.</div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Где купить</p>
+ <h2 class="h2 rv d1 only-r">Как вам удобнее.</h2>
+ <h2 class="h2 rv d1 only-o">Мы рядом с вашими покупателями.</h2>
+ <div class="where">
+  <div class="wh main rv only-r"><h3>На сайте фабрики</h3><p>Гравировка имени, подарочная упаковка и доставка от фабрики. Бесплатно от 3 000 ₽.</p><a class="btn" href="#catalog">В каталог</a></div>
+  <div class="wh main rv only-o"><h3>Оптом у фабрики</h3><p>Для магазинов, садиков, развивающих центров и продавцов маркетплейсов.</p><a class="btn" href="#opt">Условия</a></div>
+  <div class="wh rv d1"><h3>Wildberries</h3><p>Хиты фабрики. Удобно, если рядом пункт выдачи.</p><a class="btn soft" href="#" onclick="return false">Магазин на WB ↗</a></div>
+  <div class="wh rv d2"><h3>Ozon</h3><p>Доставка за 1–2 дня в крупные города.</p><a class="btn soft" href="#" onclick="return false">Магазин на Ozon ↗</a></div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:20px"><div class="wrap">
+ <p class="eb rv">Вопросы</p>
+ <h2 class="h2 rv d1">Коротко о важном.</h2>
+ <div class="faq rv d2">
+  <details open class="only-r"><summary>Почему покупать на сайте, а не на маркетплейсе?</summary><p>Здесь цена та же, но есть то, чего нет на площадках: гравировка имени, подарочная упаковка и наборы. А ещё вы покупаете напрямую у тех, кто делает игрушки.</p></details>
+  <details open class="only-o"><summary>Можно ли продавать ваши игрушки на маркетплейсах?</summary><p>Да. Многие партнёры так и делают. Дадим фото, инфографику и описания для карточек — бесплатно, чтобы вы запустились быстрее.</p></details>
+  <details><summary>Как быстро доставите?</summary><p class="only-r">Отправляем за 1–2 дня, курьером или в пункт выдачи. По пути 2–5 дней в зависимости от города.</p><p class="only-o">Отгружаем за 3 рабочих дня: любой ТК по России, до склада WB или Ozon — по договорённости.</p></details>
+  <details><summary>Это безопасно для малышей?</summary><p>Бук и берёза, краски на водной основе, шлифовка в 3 этапа, сертификат ЕАЭС. Игрушки с мелкими деталями отмечены 3+.</p></details>
+  <details class="only-o"><summary>Как получить прайс и образцы?</summary><p>Скачайте прайс на этой странице или оставьте заявку — пришлём образцы по себестоимости, а при первом заказе вернём их стоимость.</p></details>
+  <details class="only-r"><summary>Можно вернуть игрушку?</summary><p>Да, в течение 14 дней, если она не подошла. Игрушки с гравировкой делаются под заказ и возврату не подлежат.</p></details>
+ </div>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+mountChrome('home');
+const $=id=>document.getElementById(id);
+
+/* кубики-логотип: падают, по клику подпрыгивают и стучат */
+(()=>{const L=[['Т','#EFC3C6',-4],['У','#F5CDB0',3],['К','#F2E1A2',-2],['·','#BFD7C2',0,1],['Т','#BCD2EA',4],['У','#D3C6EC',-3],['К','#E8D3B5',2]];
+ $('blocks').innerHTML=L.map((l,i)=>`<span class="blk${l[3]?' dot':''}" style="--c:${l[1]};--rot:${l[2]}deg;--dl:${.12*i}s" data-i="${i}">${l[3]?'':l[0]}</span>`).join('');
+ $('blocks').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;knock(.85+(+b.dataset.i)*.06);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')});
+})();
+
+/* цифры считаются при появлении */
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,t0=performance.now(),D=1100;
+ (function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=(b.dataset.pre||'')+v.toLocaleString('ru-RU').replace(/,/g,' ')+(b.dataset.suf||'');if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+ document.querySelectorAll('[data-n]').forEach(b=>io.observe(b))})();
+
+/* каталог с фильтрами */
+const F={age:'all',sk:'all'};
+$('fbar').innerHTML=`<div class="fg"><button class="chip on" data-f="age" data-v="all">Все возрасты</button>${AGE.map((a,i)=>`<button class="chip" data-f="age" data-v="${i}">${a}</button>`).join('')}</div><span class="sep"></span><div class="fg"><button class="chip on" data-f="sk" data-v="all">Всё развивает</button>${Object.entries(SK).filter(([k])=>k!=='senses').map(([k,v])=>`<button class="chip" data-f="sk" data-v="${k}">${v}</button>`).join('')}</div>`;
+$('grid').innerHTML=P.map(cardHTML).join('')+`<a class="promo rv only-r" href="#engrave"><div><h3>Подарок, который не перепутать.</h3><p>Выжжем имя ребёнка на любой игрушке — только при заказе на сайте.</p></div><span class="btn">Сделать с именем</span></a><a class="promo dark rv only-o" href="#mp"><div><h3>Фото и инфографика — в подарок.</h3><p>Партнёрам даём готовый контент для карточек Wildberries и Ozon.</p></div><span class="btn">Подробнее</span></a>`;wireCards($('grid'));reveal($('grid'));
+$('fbar').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;F[b.dataset.f]=b.dataset.v;$('fbar').querySelectorAll(`[data-f=${b.dataset.f}]`).forEach(x=>x.classList.toggle('on',x===b));
+ $('grid').querySelectorAll('.promo').forEach(x=>x.style.display=(F.age==='all'&&F.sk==='all')?'':'none');$('grid').querySelectorAll('.pc').forEach(c=>{const okA=F.age==='all'||+c.dataset.age<=+F.age&&+c.dataset.age>=+F.age-1;const okS=F.sk==='all'||c.dataset.sk.includes(F.sk);c.classList.toggle('hide',!(okA&&okS));if(okA&&okS)c.classList.add('in')})};
+
+/* подбор подарка */
+const G={age:1,sk:'motor',b:2000};
+const GO={age:[['0','0+'],['1','1+'],['2','2+'],['3','3+']],b:[['2000','до 2 000 ₽'],['3000','до 3 000 ₽']]};
+(()=>{const d=$('gSk'),b=d.querySelector('.dd-b'),l=d.querySelector('.dd-l');const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ b.onclick=e=>{e.stopPropagation();set(!d.classList.contains('open'))};
+ l.onclick=e=>{const li=e.target.closest('li');if(!li)return;l.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));b.querySelector('span').textContent=li.textContent;G.sk=li.dataset.v;set(false);gift()};
+ addEventListener('click',e=>{if(!d.contains(e.target))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+document.querySelectorAll('#q [data-g]').forEach(box=>{const k=box.dataset.g;box.innerHTML=GO[k].map(([v,t])=>`<button class="chip${String(G[k])===v?' on':''}" data-v="${v}">${t}</button>`).join('');
+ box.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;G[k]=k==='sk'?b.dataset.v:+b.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));gift()}});
+function gift(){const sc=p=>(p.age<=G.age?3-(G.age-p.age):-5)+(p.skills.includes(G.sk)?3:0)+(p.r<=G.b?2:-6);
+ const r=[...P].sort((a,b)=>sc(b)-sc(a)).filter(p=>sc(p)>0).slice(0,3);
+ $('res').innerHTML=r.length?'<p class="res-h">Советуем:</p>'+r.map(cardHTML).join(''):'<p class="empty-r">Под такой бюджет ничего не нашлось — попробуйте «не важно».</p>';$('res').querySelectorAll('.rv').forEach(x=>x.classList.add('in'))}
+wireCards($('res'));gift();
+
+/* гравировка */
+const EG=['raduga','sorter','schety','konstruktor'];let eg='raduga';
+$('engOn').innerHTML=EG.map(id=>`<button class="chip${id===eg?' on':''}" data-id="${id}">${byId(id).name}</button>`).join('');
+function engP(){$('engP').textContent=fmt(byId(eg).r+ENGRAVE)}engP();
+$('engOn').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;eg=b.dataset.id;$('engOn').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));engP()};
+$('engIn').oninput=()=>{$('engT').textContent=$('engIn').value||'Имя'};
+$('engAdd').onclick=()=>{const t=$('engIn').value.trim();if(!t){$('engIn').focus();return}addCart(eg,1,t);flash($('engAdd'),'Добавлено')};
+
+/* опт: шкала заявки и прайс */
+function tiers(){const s=reqSum(),d=disc(s);$('tSum').textContent=fmt(s*(1-d));$('tBar').style.width=Math.min(100,s/1500)+'%';
+ $('tNote').textContent=!s?'Добавьте игрушки из каталога':s<MIN_OPT?'До минимального заказа '+fmt(MIN_OPT-s):d?'Скидка '+d*100+'% уже учтена':'Ещё '+fmt(50000-s)+' — и скидка 5%'}
+const _rb=renderBag;renderBag=function(){_rb();if($('tSum'))tiers()};tiers();
+$('csv').onclick=()=>{const rows=[['Модель','Возраст','Розница, ₽','Опт, ₽','Кратность, шт','Размер','Вес']].concat(P.map(p=>[p.name,AGE[p.age],p.r,p.o,p.k,p.size,p.w]));
+ const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='ТУК-ТУК_прайс_опт.csv';a.click();flash($('csv'),'Прайс скачан')};
+</script>
+</body></html>

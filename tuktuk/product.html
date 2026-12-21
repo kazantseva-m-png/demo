@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Игрушка — ТУК·ТУК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23E8D3B5%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2219%22 text-anchor=%22middle%22 fill=%22%232B2520%22%3ET%3C/text%3E%3C/svg%3E">
+<style>
+.crumbs{padding:18px 0 0;font-size:13px;color:var(--mut)}.crumbs a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);padding:20px 0 30px;align-items:start}
+.ph{border-radius:34px;aspect-ratio:3/4;overflow:hidden;position:sticky;top:84px}
+.ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.ph .age{left:18px;top:18px;font-size:13px}
+.inf h1{font-size:clamp(34px,4.2vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:6px 12px;font-size:13px;font-weight:600}
+.price{margin-top:22px;font:900 30px Montserrat,Inter}
+.price small{display:block;font:500 14px Inter;color:var(--mut);margin-top:6px}
+.about{color:var(--mut);font-size:17px;line-height:1.55;margin-top:14px}
+.box{background:#fff;border-radius:24px;padding:20px;box-shadow:0 0 0 1px var(--line);margin-top:22px}
+.chk{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--ink)}
+.chk span{color:var(--mut);font-weight:500;margin-left:auto}
+.box input[type=text]{width:100%;height:52px;border-radius:14px;border:0;box-shadow:0 0 0 1px var(--line);padding:0 16px;font:700 18px Montserrat,Inter;margin-top:12px;display:none}
+.box.eon input[type=text]{display:block}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:4px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);box-shadow:0 0 0 1px var(--line);font-size:20px;cursor:pointer}
+.stepper b{font:900 22px Montserrat,Inter;min-width:80px;text-align:center}
+.cta{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:16px}
+.cta .mp{height:52px;border-radius:26px;padding:0 18px;font-size:14px}
+.ctao{margin-top:16px}
+.spec{margin-top:26px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec span{color:var(--mut);flex:none}.spec b{text-align:right}
+.more{padding:50px 0 0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,23%,270px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start}
+.rnav{display:flex;gap:8px}.rnav button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.rnav button:disabled{opacity:.35}
+@media(max-width:900px){.pp{grid-template-columns:1fr}.ph{position:static}}
+</style></head><body>
+<main class="wrap">
+ <div class="crumbs"><a href="index.html">Главная</a> · <a href="index.html#catalog">Каталог</a> · <span id="cr"></span></div>
+ <div class="pp">
+  <div class="ph pim" id="ph"></div>
+  <div class="inf">
+   <h1 id="nm"></h1>
+   <div class="tags" id="tags"></div>
+   <div class="price only-r" id="pR"></div>
+   <div class="price only-o" id="pO"></div>
+   <p class="about" id="ab"></p>
+   <div class="only-r">
+    <div class="box" id="eBox"><label class="chk"><input type="checkbox" id="eChk"> Гравировка имени <span>+390 ₽</span></label><input type="text" id="eIn" maxlength="12" placeholder="Имя ребёнка"></div>
+    <div class="cta"><button class="btn" id="add">В корзину</button><a class="mp" href="#" onclick="return false">WB</a><a class="mp" href="#" onclick="return false">Ozon</a></div>
+   </div>
+   <div class="only-o">
+    <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Количество</b><div style="color:var(--mut);font-size:13px;margin-top:4px" id="kNote"></div></div>
+     <div class="stepper"><button id="m" aria-label="Меньше">−</button><b id="qn"></b><button id="pl" aria-label="Больше">+</button></div></div>
+</div>
+    <div class="ctao"><button class="btn full" id="req">Добавить в заявку</button></div>
+   </div>
+   <div class="spec" id="spec"></div>
+  </div>
+ </div>
+ <section class="more"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><div><p class="eb">Ещё из каталога</p><h2 class="h2">Вам может понравиться.</h2></div><div class="rnav"><button id="rp" aria-label="Назад">←</button><button id="rn" aria-label="Вперёд">→</button></div></div><div class="rail" id="rail"></div></section>
+</main>
+<script src="app.js"></script>
+<script>
+mountChrome('product');
+const $=id=>document.getElementById(id),p=byId(new URLSearchParams(location.search).get('id'));
+document.title=p.name+' — ТУК·ТУК';$('cr').textContent=p.name;$('nm').textContent=p.name;$('ab').textContent=p.about;
+$('ph').style.background=tintOf(p.id);$('ph').innerHTML=`<img src="img/${p.id}.webp" alt="${p.name}"><span class="age">${AGE[p.age]}</span>`;
+$('tags').innerHTML=p.skills.map(s=>`<span>${SK[s]}</span>`).join('')+`<span>${AGE[p.age]}</span>`;
+$('pR').innerHTML=fmt(p.r)+'<small>или на маркетплейсе по той же цене — но без гравировки и подарочной упаковки</small>';
+$('pO').innerHTML=fmt(p.o)+' <small>за штуку · рекомендованная розничная цена '+fmt(p.r)+'</small>';
+$('spec').innerHTML=[['Материал','бук, берёза, краски на водной основе'],['Размер',p.size],['Вес',p.w],['Возраст',AGE[p.age]],['Упаковка','крафт-коробка, '+p.k+' шт в оптовой упаковке'],['Сертификат','ЕАЭС, ТР ТС 008/2011']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+$('add').textContent='В корзину · '+fmt(p.r);$('eChk').onchange=()=>{$('eBox').classList.toggle('eon',$('eChk').checked);if($('eChk').checked)$('eIn').focus();$('add').textContent='В корзину · '+fmt(p.r+($('eChk').checked?ENGRAVE:0))};
+$('add').onclick=()=>{const e=$('eChk').checked?$('eIn').value.trim():'';if($('eChk').checked&&!e){$('eIn').focus();return}addCart(p.id,1,e);flash($('add'),'Добавлено ✓')};
+let packs=1;function q(){$('qn').textContent=p.k*packs+' шт';$('req').textContent='Добавить в заявку · '+fmt(p.o*p.k*packs);$('kNote').textContent='Кратность упаковки — '+p.k+' шт'}q();
+$('m').onclick=()=>{if(packs>1){packs--;q()}};$('pl').onclick=()=>{packs++;q()};
+$('req').onclick=()=>{addReq(p.id,packs);flash($('req'),'В заявке ✓')};
+$('rail').innerHTML=P.filter(x=>x.id!==p.id).map(cardHTML).join('');$('rail').querySelectorAll('.rv').forEach(x=>x.classList.add('in'));wireCards($('rail'));
+const rail=$('rail'),st=()=>rail.clientWidth*.8,u=()=>{$('rp').disabled=rail.scrollLeft<4;$('rn').disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-4};
+$('rp').onclick=()=>rail.scrollBy({left:-st(),behavior:'smooth'});$('rn').onclick=()=>rail.scrollBy({left:st(),behavior:'smooth'});rail.addEventListener('scroll',u,{passive:true});u();
+</script>
+</body></html>
