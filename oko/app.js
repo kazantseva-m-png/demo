@@ -8,42 +8,30 @@ const LENS={
 /* id, name, kind, lens, cats, price, [photo of product, photo on a person] */
 const RAW=[
  ['u1','ДУЭТ','Унисекс','brown','uni city',3290,'u1_1','u1_2'],
- ['u2','ТЕНЬ','Унисекс','grey','uni city drive',3290,'u2_1','u2_2'],
- ['u3','КОФЕ','Унисекс','brown','uni city drive',3290,'u3_1','u3_2'],
+ ['u2','ТЕНЬ','Унисекс','grey','uni city',3290,'u2_1','u2_2'],
+ ['u3','КОФЕ','Унисекс','brown','uni city',3290,'u3_1','u3_2'],
  ['u4','ВОЛНА','Унисекс','blue','uni mirror sun',3490,'u4_1','u4_2'],
  ['u5','ПОЛНОЧЬ','Унисекс','grey','uni city',3290,'u5_1','u5_2'],
- ['u6','ЛИМОН','Унисекс','yel','uni night drive',3290,'u6_1',null],
- ['u8','КАРАМЕЛЬ','Унисекс','brown','uni city drive',3290,'u8_1',null],
+ ['u6','ЛИМОН','Унисекс','yel','uni night',3290,'u6_1',null],
+ ['u8','КАРАМЕЛЬ','Унисекс','brown','uni city',3290,'u8_1',null],
  ['u9','БРИЗ','Унисекс','blue','uni mirror sun',3490,'u9_1',null],
  ['u10','ПЛАН','Унисекс','grey','uni city sun',3490,'u10_1','u10_2'],
- ['u11','КВАДРАТ','Унисекс','grey','uni city drive',3290,'u11_2',null],
- ['u7','ЛИНИЯ','Унисекс, щиток','grey','uni city sun',3690,'u7_2',null],
- ['m10','ФАРА','Для водителя','yel','men drive night',3490,'m10_1','m10_2','Хит'],
+ ['u11','КВАДРАТ','Унисекс','grey','uni city',3290,'u11_2',null],
+ ['m10','ФАРА','Для водителя','yel','drive night',3490,'m10_1','m10_2','Хит'],
  ['m1','ТРАССА','Квадратные','brown','men drive',3490,'m1_1','m1_2'],
  ['m2','ОКЕАН','Квадратные','blue','men mirror sun',3690,'m2_1','m2_2'],
  ['m3','ЯНТАРЬ','Квадратные','brown','men drive',3690,'m3_2','m3_1'],
  ['m4','ЛАГУНА','Квадратные','blue','men mirror sun',3690,'m4_1','m4_2'],
  ['m5','КАРБОН','Квадратные','grey','men drive city',3490,'m5_2','m5_1'],
- ['m6','ГОРИЗОНТ','Щиток','grey','men city sun',3990,'m6_1',null],
- ['m7','ПЕСОК','Квадратные','brown','men drive',3290,'m7_2','m7_1'],
+ ['m7','ПЕСОК','Квадратные','brown','drive',3290,'m7_2','m7_1'],
  ['m8','ПИЛОТ','Авиаторы, металл','grey','men city sun',4290,'m8_2','m8_1'],
  ['m9','ГРАФИТ','Квадратные','grey','men drive',3290,'m9_1','m9_2'],
- ['m11','СУМЕРКИ','Для водителя','yel','men drive night',3290,'m11_1','m11_2'],
- ['m12','ТУМАН','Для водителя','yel','men drive night',3490,'m12_1','m12_2'],
+ ['m11','СУМЕРКИ','Для водителя','yel','drive night',3290,'m11_1','m11_2'],
  ['m13','ЩИТ','Щиток','grey','men sun',3990,'m13_2','m13_1'],
  ['m14','СНЕГ','Щиток, белая оправа','grey','men sun city',3990,'m14_2','m14_1'],
- ['m15','ЗАКАТ','Щиток','fire','men mirror sun sport',4290,'m15_2','m15_1','Новинка'],
- ['m16','ЛАЙМ','Щиток, прозрачная оправа','gold','men mirror sun',4290,'m16_1','m16_2'],
- ['m17','КРИСТАЛЛ','С боковыми шторками','silver','men mirror sun',4590,'m17_1','m17_2'],
+ ['m15','ЗАКАТ','Щиток','fire','mirror sun sport',4290,'m15_2','m15_1','Новинка'],
  ['m18','ТАБАК','Черепаховая оправа','brown','men city',3990,'m18_1','m18_2'],
  ['m19','РАЛЛИ','Щиток','brown','men drive',4290,'m19_2','m19_1'],
- ['m20','АРКТИКА','Щиток, белая оправа','grey','men drive sun',3990,'m20_1',null],
- ['m21','ЛУЧ','Для водителя','yel','men drive night',3290,'m21_1',null],
- ['m22','МАГИСТРАЛЬ','Квадратные','brown','men drive',3290,'m22_1',null],
- ['m23','ГОРОД','Квадратные','grey','men drive city',3290,'m23_1',null],
- ['m24','НОЧЬ','Для водителя','yel','men drive night',3290,'m24_2',null],
- ['m25','КАНЬОН','Квадратные','brown','men drive',3290,'m25_2',null],
- ['m26','АСФАЛЬТ','Квадратные','grey','men drive',3290,'m26_2',null],
  ['m27','ГРАНЬ','Металл','grey','men city',4490,'m27_1','m27_2'],
  ['s1','ТЕМП','Спорт','smoke','sport sun',3790,'s1_2','s1_1'],
  ['s2','СПРИНТ','Спорт','smoke','sport sun',3790,'s2_2','s2_1'],
@@ -93,7 +81,7 @@ function bump(){const e=$('.cartb em');if(!e)return;e.animate([{transform:'scale
 function renderCart(){
   const n=CART.reduce((a,b)=>a+b.q,0),e=$('.cartb em');if(e){e.textContent=n;e.classList.toggle('on',n>0)}
   const box=$('.drw .its');if(!box)return;
-  if(!CART.length){box.innerHTML='<div class="emp">Пока пусто.<br>Загляните в каталог — там 49 моделей.</div>';$('.drw .bt').style.display='none';return}
+  if(!CART.length){box.innerHTML='<div class="emp">Пока пусто.<br>Загляните в каталог — там 37 моделей.</div>';$('.drw .bt').style.display='none';return}
   $('.drw .bt').style.display='';
   box.innerHTML=CART.map((c,i)=>{const p=byId(c.id);return `<div class="ci"><img src="${img(imgsOf(p,c.v)[0])}" alt=""><div><b>${p.name}</b><small>${LENS[c.v]?LENS[c.v].n+' линза':''}</small><span class="qty"><button data-q="${i}" data-d="-1">−</button><span>${c.q}</span><button data-q="${i}" data-d="1">+</button></span></div><div class="p">${rub(p.price*c.q)}</div></div>`}).join('');
   const sum=CART.reduce((a,c)=>a+byId(c.id).price*c.q,0);
